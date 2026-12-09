@@ -101,5 +101,7 @@
   },
   "video": "= startsWith(get(ep, 'url', ''), 'http') ? get(ep, 'url') : ''",
   "fail": "= get(data, 'code', 0) != 200 ? '接口返回：' + get(data, 'msg', '未知错误') : (startsWith(get(ep, 'url', ''), 'http') ? '' : '该线路未返回可播放地址，请换线路')"
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

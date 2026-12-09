@@ -1,0 +1,542 @@
+{
+ "sourceFormat": "native",
+ "version": 1,
+ "name": "Jable",
+ "url": "https://jable02.net",
+ "group": "渡·影视",
+ "type": "video",
+ "comment": "Jable 视频源原生版。\n列表 .video-img-box；详情 og:title/og:image。\n★正文：var hlsUrl → /pumpres/... 302 随机 CDN。**必须带 Referer https://jable02.net/ 否则只给 143 字节 tip.ts 假片**；\n  带 Referer 返回真 m3u8（实测 57348 字节，含 AES-128 密钥）。\n已用 URL 选项语法把 Referer 注入：<url>,{\"headers\":{\"Referer\":...}}。\n分类：榜单3项 + 主题12项 + 女优60项（按站点导航）。\n\n【播放说明·实测 2026-11-26】\n直链 hlsUrl 只能带 Referer 才给真片：不带 → 143 字节 tip.ts 假片；带 → 57348 字节真 m3u8（含 AES-128 密钥、1880 个分片）。\n本引擎源码（NativeSourceSpec.ts 第 310 行）注明 mediaHeaders 只用于「取图片、音频」；上游文档也写明当前宿主 Video 组件不发送这些头。\n因此视频直链在原生播放器里拿不到 Referer → 起播失败。\n已配 videoPage（视频专用接口 getVideoContent 会启用网页回退）+ playlist 接管，播放失败时可切「网页播放」在原站看。\n这是上游限制，书源层面无法绕过。",
+ "headers": {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "Accept-Language": "zh-CN,zh;q=0.9"
+ },
+ "search": {
+  "url": "https://jable02.net/search/{{urlencode(key)}}/{{page}}/",
+  "list": ".video-img-box",
+  "fields": {
+   "name": ".detail h6.title a@text",
+   "bookUrl": ".img-box a@href",
+   "coverUrl": "img@data-src",
+   "intro": ".detail .sub-title@text",
+   "kind": ".absolute-bottom-right .label@text"
+  }
+ },
+ "detail": {
+  "fields": {
+   "name": "meta[property=\"og:title\"]@content",
+   "coverUrl": "meta[property=\"og:image\"]@content",
+   "intro": "meta[property=\"og:description\"]@content",
+   "kind": "meta[name=\"keywords\"]@content"
+  }
+ },
+ "toc": {
+  "list": "= [{'title': book.name, 'url': book.bookUrl}]",
+  "fields": {
+   "title": "$.title",
+   "url": "$.url"
+  }
+ },
+ "content": {
+  "script": "jbUrl",
+  "videoPage": "= book.bookUrl",
+  "playlist": {
+   "lowLatency": false
+  },
+  "mediaHeaders": {
+   "Referer": "https://jable02.net/",
+   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+  },
+  "mediaError": "Jable 视频解析失败：可点「网页播放」在原站看"
+ },
+ "explore": {
+  "menus": [
+   {
+    "title": "榜单"
+   },
+   {
+    "title": "最近更新",
+    "url": "https://jable02.net/latest-updates/{{page}}/"
+   },
+   {
+    "title": "热度优先",
+    "url": "https://jable02.net/hot/{{page}}/"
+   },
+   {
+    "title": "新片发布",
+    "url": "https://jable02.net/new-release/{{page}}/"
+   },
+   {
+    "title": "热门标签（115）"
+   },
+   {
+    "title": "3P",
+    "url": "https://jable02.net/tags/3p/{{page}}/"
+   },
+   {
+    "title": "4小时以上",
+    "url": "https://jable02.net/tags/more-than-4-hours/{{page}}/"
+   },
+   {
+    "title": "Cosplay",
+    "url": "https://jable02.net/tags/Cosplay/{{page}}/"
+   },
+   {
+    "title": "NTR",
+    "url": "https://jable02.net/tags/ntr/{{page}}/"
+   },
+   {
+    "title": "OL",
+    "url": "https://jable02.net/tags/ol/{{page}}/"
+   },
+   {
+    "title": "一日十回",
+    "url": "https://jable02.net/tags/10-times-a-day/{{page}}/"
+   },
+   {
+    "title": "下雨天",
+    "url": "https://jable02.net/tags/rainy-day/{{page}}/"
+   },
+   {
+    "title": "中出",
+    "url": "https://jable02.net/tags/creampie/{{page}}/"
+   },
+   {
+    "title": "主播",
+    "url": "https://jable02.net/tags/female-anchor/{{page}}/"
+   },
+   {
+    "title": "乳交",
+    "url": "https://jable02.net/tags/tit-wank/{{page}}/"
+   },
+   {
+    "title": "人妻",
+    "url": "https://jable02.net/tags/wife/{{page}}/"
+   },
+   {
+    "title": "便利店",
+    "url": "https://jable02.net/tags/store/{{page}}/"
+   },
+   {
+    "title": "健身房",
+    "url": "https://jable02.net/tags/gym-room/{{page}}/"
+   },
+   {
+    "title": "偶像",
+    "url": "https://jable02.net/tags/idol/{{page}}/"
+   },
+   {
+    "title": "偷拍",
+    "url": "https://jable02.net/tags/private-cam/{{page}}/"
+   },
+   {
+    "title": "催眠",
+    "url": "https://jable02.net/tags/hypnosis/{{page}}/"
+   },
+   {
+    "title": "兔女郎",
+    "url": "https://jable02.net/tags/bunny-girl/{{page}}/"
+   },
+   {
+    "title": "凌辱",
+    "url": "https://jable02.net/tags/insult/{{page}}/"
+   },
+   {
+    "title": "出轨",
+    "url": "https://jable02.net/tags/affair/{{page}}/"
+   },
+   {
+    "title": "刑具",
+    "url": "https://jable02.net/tags/grip/{{page}}/"
+   },
+   {
+    "title": "口交",
+    "url": "https://jable02.net/tags/blowjob/{{page}}/"
+   },
+   {
+    "title": "口爆",
+    "url": "https://jable02.net/tags/cum-in-mouth/{{page}}/"
+   },
+   {
+    "title": "吊带袜",
+    "url": "https://jable02.net/tags/stockings/{{page}}/"
+   },
+   {
+    "title": "和服",
+    "url": "https://jable02.net/tags/kimono/{{page}}/"
+   },
+   {
+    "title": "图书馆",
+    "url": "https://jable02.net/tags/library/{{page}}/"
+   },
+   {
+    "title": "多P",
+    "url": "https://jable02.net/tags/groupsex/{{page}}/"
+   },
+   {
+    "title": "夫目前犯",
+    "url": "https://jable02.net/tags/sex-beside-husband/{{page}}/"
+   },
+   {
+    "title": "女仆",
+    "url": "https://jable02.net/tags/maid/{{page}}/"
+   },
+   {
+    "title": "女性观众",
+    "url": "https://jable02.net/tags/for-women/{{page}}/"
+   },
+   {
+    "title": "婚纱",
+    "url": "https://jable02.net/tags/wedding-dress/{{page}}/"
+   },
+   {
+    "title": "媚药",
+    "url": "https://jable02.net/tags/love-potion/{{page}}/"
+   },
+   {
+    "title": "娇小",
+    "url": "https://jable02.net/tags/dainty/{{page}}/"
+   },
+   {
+    "title": "学校",
+    "url": "https://jable02.net/tags/school/{{page}}/"
+   },
+   {
+    "title": "家庭教师",
+    "url": "https://jable02.net/tags/private-teacher/{{page}}/"
+   },
+   {
+    "title": "家政妇",
+    "url": "https://jable02.net/tags/housewife/{{page}}/"
+   },
+   {
+    "title": "少女",
+    "url": "https://jable02.net/tags/girl/{{page}}/"
+   },
+   {
+    "title": "巨乳",
+    "url": "https://jable02.net/tags/big-tits/{{page}}/"
+   },
+   {
+    "title": "巨汉",
+    "url": "https://jable02.net/tags/giant/{{page}}/"
+   },
+   {
+    "title": "年龄差",
+    "url": "https://jable02.net/tags/age-difference/{{page}}/"
+   },
+   {
+    "title": "店铺盗窃",
+    "url": "https://jable02.net/tags/shoplifting/{{page}}/"
+   },
+   {
+    "title": "厕所",
+    "url": "https://jable02.net/tags/toilet/{{page}}/"
+   },
+   {
+    "title": "复仇",
+    "url": "https://jable02.net/tags/avenge/{{page}}/"
+   },
+   {
+    "title": "情侣",
+    "url": "https://jable02.net/tags/couple/{{page}}/"
+   },
+   {
+    "title": "感谢祭",
+    "url": "https://jable02.net/tags/thanksgiving/{{page}}/"
+   },
+   {
+    "title": "按摩",
+    "url": "https://jable02.net/tags/massage/{{page}}/"
+   },
+   {
+    "title": "接吻",
+    "url": "https://jable02.net/tags/kiss/{{page}}/"
+   },
+   {
+    "title": "搜查官",
+    "url": "https://jable02.net/tags/detective/{{page}}/"
+   },
+   {
+    "title": "放尿",
+    "url": "https://jable02.net/tags/piss/{{page}}/"
+   },
+   {
+    "title": "旗袍",
+    "url": "https://jable02.net/tags/cheongsam/{{page}}/"
+   },
+   {
+    "title": "时间停止",
+    "url": "https://jable02.net/tags/time-stop/{{page}}/"
+   },
+   {
+    "title": "未亡人",
+    "url": "https://jable02.net/tags/widow/{{page}}/"
+   },
+   {
+    "title": "校服",
+    "url": "https://jable02.net/tags/school-uniform/{{page}}/"
+   },
+   {
+    "title": "母乳",
+    "url": "https://jable02.net/tags/breast-milk/{{page}}/"
+   },
+   {
+    "title": "水着",
+    "url": "https://jable02.net/tags/swimsuit/{{page}}/"
+   },
+   {
+    "title": "汽车",
+    "url": "https://jable02.net/tags/car/{{page}}/"
+   },
+   {
+    "title": "泡姬",
+    "url": "https://jable02.net/tags/soapland/{{page}}/"
+   },
+   {
+    "title": "泥醉",
+    "url": "https://jable02.net/tags/crapulence/{{page}}/"
+   },
+   {
+    "title": "泳池",
+    "url": "https://jable02.net/tags/swimming-pool/{{page}}/"
+   },
+   {
+    "title": "洗浴场",
+    "url": "https://jable02.net/tags/bathing-place/{{page}}/"
+   },
+   {
+    "title": "深喉",
+    "url": "https://jable02.net/tags/deep-throat/{{page}}/"
+   },
+   {
+    "title": "温泉",
+    "url": "https://jable02.net/tags/hot-spring/{{page}}/"
+   },
+   {
+    "title": "渔网",
+    "url": "https://jable02.net/tags/fishnets/{{page}}/"
+   },
+   {
+    "title": "潮吹",
+    "url": "https://jable02.net/tags/squirting/{{page}}/"
+   },
+   {
+    "title": "熟女",
+    "url": "https://jable02.net/tags/mature-woman/{{page}}/"
+   },
+   {
+    "title": "兽耳",
+    "url": "https://jable02.net/tags/kemonomimi/{{page}}/"
+   },
+   {
+    "title": "球队经理",
+    "url": "https://jable02.net/tags/team-manager/{{page}}/"
+   },
+   {
+    "title": "男M",
+    "url": "https://jable02.net/tags/masochism-guy/{{page}}/"
+   },
+   {
+    "title": "痉挛",
+    "url": "https://jable02.net/tags/spasms/{{page}}/"
+   },
+   {
+    "title": "痴女",
+    "url": "https://jable02.net/tags/chizyo/{{page}}/"
+   },
+   {
+    "title": "痴汉",
+    "url": "https://jable02.net/tags/chikan/{{page}}/"
+   },
+   {
+    "title": "白虎",
+    "url": "https://jable02.net/tags/hairless-pussy/{{page}}/"
+   },
+   {
+    "title": "监狱",
+    "url": "https://jable02.net/tags/prison/{{page}}/"
+   },
+   {
+    "title": "眼镜娘",
+    "url": "https://jable02.net/tags/glasses/{{page}}/"
+   },
+   {
+    "title": "瞬间插入",
+    "url": "https://jable02.net/tags/quickie/{{page}}/"
+   },
+   {
+    "title": "短发",
+    "url": "https://jable02.net/tags/short-hair/{{page}}/"
+   },
+   {
+    "title": "空姐",
+    "url": "https://jable02.net/tags/flight-attendant/{{page}}/"
+   },
+   {
+    "title": "童贞",
+    "url": "https://jable02.net/tags/virginity/{{page}}/"
+   },
+   {
+    "title": "节日主题",
+    "url": "https://jable02.net/tags/festival/{{page}}/"
+   },
+   {
+    "title": "纹身",
+    "url": "https://jable02.net/tags/tattoo/{{page}}/"
+   },
+   {
+    "title": "丝袜",
+    "url": "https://jable02.net/tags/pantyhose/{{page}}/"
+   },
+   {
+    "title": "捆绑",
+    "url": "https://jable02.net/tags/bondage/{{page}}/"
+   },
+   {
+    "title": "综艺",
+    "url": "https://jable02.net/tags/variety-show/{{page}}/"
+   },
+   {
+    "title": "美尻",
+    "url": "https://jable02.net/tags/beautiful-butt/{{page}}/"
+   },
+   {
+    "title": "美腿",
+    "url": "https://jable02.net/tags/beautiful-leg/{{page}}/"
+   },
+   {
+    "title": "老师",
+    "url": "https://jable02.net/tags/teacher/{{page}}/"
+   },
+   {
+    "title": "肉丝",
+    "url": "https://jable02.net/tags/flesh-toned-pantyhose/{{page}}/"
+   },
+   {
+    "title": "肛交",
+    "url": "https://jable02.net/tags/anal-sex/{{page}}/"
+   },
+   {
+    "title": "脚交",
+    "url": "https://jable02.net/tags/footjob/{{page}}/"
+   },
+   {
+    "title": "处女",
+    "url": "https://jable02.net/tags/first-night/{{page}}/"
+   },
+   {
+    "title": "处女作/引退作",
+    "url": "https://jable02.net/tags/debut-retires/{{page}}/"
+   },
+   {
+    "title": "亲属",
+    "url": "https://jable02.net/tags/kinship/{{page}}/"
+   },
+   {
+    "title": "诱惑",
+    "url": "https://jable02.net/tags/temptation/{{page}}/"
+   },
+   {
+    "title": "调教",
+    "url": "https://jable02.net/tags/tune/{{page}}/"
+   },
+   {
+    "title": "护士",
+    "url": "https://jable02.net/tags/nurse/{{page}}/"
+   },
+   {
+    "title": "贫乳",
+    "url": "https://jable02.net/tags/small-tits/{{page}}/"
+   },
+   {
+    "title": "软体",
+    "url": "https://jable02.net/tags/flexible-body/{{page}}/"
+   },
+   {
+    "title": "逃犯",
+    "url": "https://jable02.net/tags/fugitive/{{page}}/"
+   },
+   {
+    "title": "进犯",
+    "url": "https://jable02.net/tags/intrusion/{{page}}/"
+   },
+   {
+    "title": "运动装",
+    "url": "https://jable02.net/tags/sportswear/{{page}}/"
+   },
+   {
+    "title": "过膝袜",
+    "url": "https://jable02.net/tags/knee-socks/{{page}}/"
+   },
+   {
+    "title": "丑男",
+    "url": "https://jable02.net/tags/ugly-man/{{page}}/"
+   },
+   {
+    "title": "医生",
+    "url": "https://jable02.net/tags/doctor/{{page}}/"
+   },
+   {
+    "title": "录像",
+    "url": "https://jable02.net/tags/video-recording/{{page}}/"
+   },
+   {
+    "title": "错过末班车",
+    "url": "https://jable02.net/tags/missed-last-train/{{page}}/"
+   },
+   {
+    "title": "长身",
+    "url": "https://jable02.net/tags/tall/{{page}}/"
+   },
+   {
+    "title": "集团进犯",
+    "url": "https://jable02.net/tags/gang-intrusion/{{page}}/"
+   },
+   {
+    "title": "电车",
+    "url": "https://jable02.net/tags/tram/{{page}}/"
+   },
+   {
+    "title": "露出",
+    "url": "https://jable02.net/tags/outdoor/{{page}}/"
+   },
+   {
+    "title": "青梅竹马",
+    "url": "https://jable02.net/tags/childhood/{{page}}/"
+   },
+   {
+    "title": "颜射",
+    "url": "https://jable02.net/tags/facial/{{page}}/"
+   },
+   {
+    "title": "风俗娘",
+    "url": "https://jable02.net/tags/club-hostess-and-sex-worker/{{page}}/"
+   },
+   {
+    "title": "魔镜号",
+    "url": "https://jable02.net/tags/magic-mirror/{{page}}/"
+   },
+   {
+    "title": "黑人",
+    "url": "https://jable02.net/tags/black/{{page}}/"
+   },
+   {
+    "title": "黑丝",
+    "url": "https://jable02.net/tags/black-pantyhose/{{page}}/"
+   },
+   {
+    "title": "黑肉",
+    "url": "https://jable02.net/tags/suntan/{{page}}/"
+   }
+  ],
+  "list": ".video-img-box",
+  "fields": {
+   "name": ".detail h6.title a@text",
+   "bookUrl": ".img-box a@href",
+   "coverUrl": "img@data-src"
+  }
+ },
+ "enabled": true,
+ "enabledExplore": true,
+ "js": "\nfunction jbUrl(ctx){\n  var b=String(ctx.body||'');\n  var m=b.match(/var hlsUrl = '([^']+)'/);\n  if(!m){\n    var cu=String((ctx&&ctx.chapter&&ctx.chapter.url)||'');\n    if(cu){\n      var pr=http.get(cu,{headers:{'Referer':'https://jable02.net/'},timeout:15000});\n      b=String((pr&&pr.body)||'');\n      m=b.match(/var hlsUrl = '([^']+)'/);\n    }\n  }\n  if(!m){ throw new Error('页面没有 hlsUrl（可能需要重试）'); }\n  var u=m[1];\n  // 跟随 302，拿最终地址（应用拿到后不再面对 302 丢 Referer 的问题）\n  var r=http.get(u, { headers: { 'Referer': 'https://jable02.net/' }, timeout: 15000 });\n  var fin=String((r&&r.finalUrl)||u);\n  var body=String((r&&r.body)||'');\n  if(body.indexOf('#EXTM3U')>=0 && body.length>1000){\n    return { video: fin && fin.indexOf('.m3u8')>=0 ? fin : u };\n  }\n  throw new Error('Jable 直链被站点拦截（返回假片），请点「网页播放」在原站观看');\n}\n"
+}

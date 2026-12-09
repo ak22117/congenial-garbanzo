@@ -118,5 +118,7 @@
  },
  "content": {
   "script": "zbContent"
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

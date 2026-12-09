@@ -1,0 +1,489 @@
+{
+ "sourceFormat": "native",
+ "version": 1,
+ "name": "LissAV",
+ "url": "https://lissav.sbs",
+ "group": "渡·影视",
+ "type": "video",
+ "comment": "LissAV 视频源原生版。\n列表 .streamit-video-card；详情取 videoUid。\n★正文流程：详情页 var videoUid → GET /{zone}/zh-CN/api/video/stream?video_uid= → playlist[0].url（m3u8）\n  每个播放请求需带 Accept: */*;sign={urlSign} 头。\n⚠ 当前 content.video 只取到 videoUid，**m3u8 需二次 API 调用**，原生表达式无法发请求；须在 detail 阶段用 script 取到直链后写入 bookUrl/keep。待补。\n\n【播放说明·实测 2026-11-26】\n取流链路：视频页 var videoUid → /asian/zh-CN/api/video/stream?video_uid= → playlist[0].url（m3u8，实测 200/19307 字节）。\n带 Referer 与 UA 调用 API 才返回 playlist，脚本里已带。\n但引擎源码注明 mediaHeaders 只用于图片/音频，宿主 Video 组件不发这些头 → 原生播放器拿不到 Referer。\n已配 videoPage + playlist，播放失败可切「网页播放」。",
+ "headers": {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "Accept-Language": "zh-CN,zh;q=0.9"
+ },
+ "search": {
+  "url": "https://lissav.sbs/asian/zh-CN/videos/search/{{urlencode(key)}}",
+  "list": ".streamit-video-card",
+  "fields": {
+   "name": ".streamit-video-card__title a@text",
+   "bookUrl": "a.streamit-video-card__media-link@href",
+   "coverUrl": "img.streamit-video-card__thumb@src",
+   "kind": ".streamit-video-card__edition@text"
+  }
+ },
+ "detail": {
+  "fields": {
+   "name": "= match(body, '<title>[^|]*\\|\\s*([^<]*)</title>', 1)",
+   "coverUrl": "meta[property=\"og:image\"]@content",
+   "intro": "meta[property=\"og:description\"]@content"
+  }
+ },
+ "toc": {
+  "list": "= [{'title': book.name, 'url': book.bookUrl}]",
+  "fields": {
+   "title": "$.title",
+   "url": "$.url"
+  }
+ },
+ "content": {
+  "script": "lsUrl",
+  "videoPage": "= book.bookUrl",
+  "playlist": {
+   "lowLatency": false
+  },
+  "mediaHeaders": {
+   "Referer": "https://lissav.sbs/",
+   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+  },
+  "mediaError": "LissAV 直链需要站点 Referer，播放器不带该头。可点「网页播放」在原站看。"
+ },
+ "explore": {
+  "menus": [
+   {
+    "title": "榜单"
+   },
+   {
+    "title": "最新上架",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/new-releases/page/{{page}}"
+   },
+   {
+    "title": "最近更新",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/recent/page/{{page}}"
+   },
+   {
+    "title": "今日热门",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/hot/today/page/{{page}}"
+   },
+   {
+    "title": "本周热门",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/hot/week/page/{{page}}"
+   },
+   {
+    "title": "本月热门",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/hot/month/page/{{page}}"
+   },
+   {
+    "title": "分类（100 项）"
+   },
+   {
+    "title": "高清",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E9%AB%98%E6%B8%85/page/{{page}}"
+   },
+   {
+    "title": "单体作品",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%8D%95%E4%BD%93%E4%BD%9C%E5%93%81/page/{{page}}"
+   },
+   {
+    "title": "独家",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%8B%AC%E5%AE%B6/page/{{page}}"
+   },
+   {
+    "title": "中出",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%B8%AD%E5%87%BA/page/{{page}}"
+   },
+   {
+    "title": "巨乳",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%B7%A8%E4%B9%B3/page/{{page}}"
+   },
+   {
+    "title": "人妻",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%BA%BA%E5%A6%BB/page/{{page}}"
+   },
+   {
+    "title": "无码流出",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%97%A0%E7%A0%81%E6%B5%81%E5%87%BA/page/{{page}}"
+   },
+   {
+    "title": "素人",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%B4%A0%E4%BA%BA/page/{{page}}"
+   },
+   {
+    "title": "熟女",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%86%9F%E5%A5%B3/page/{{page}}"
+   },
+   {
+    "title": "美少女",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%BE%8E%E5%B0%91%E5%A5%B3/page/{{page}}"
+   },
+   {
+    "title": "口交",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%8F%A3%E4%BA%A4/page/{{page}}"
+   },
+   {
+    "title": "薄格",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%96%84%E6%A0%BC/page/{{page}}"
+   },
+   {
+    "title": "自拍",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%87%AA%E6%8B%8D/page/{{page}}"
+   },
+   {
+    "title": "痴女",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%97%B4%E5%A5%B3/page/{{page}}"
+   },
+   {
+    "title": "多人运动",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A4%9A%E4%BA%BA%E8%BF%90%E5%8A%A8/page/{{page}}"
+   },
+   {
+    "title": "骑乘",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E9%AA%91%E4%B9%98/page/{{page}}"
+   },
+   {
+    "title": "苗条",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%8B%97%E6%9D%A1/page/{{page}}"
+   },
+   {
+    "title": "潮吹",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%BD%AE%E5%90%B9/page/{{page}}"
+   },
+   {
+    "title": "4K",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/4K/page/{{page}}"
+   },
+   {
+    "title": "NTR",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/NTR/page/{{page}}"
+   },
+   {
+    "title": "美乳",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%BE%8E%E4%B9%B3/page/{{page}}"
+   },
+   {
+    "title": "乳交",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%B9%B3%E4%BA%A4/page/{{page}}"
+   },
+   {
+    "title": "中文字幕",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95/page/{{page}}"
+   },
+   {
+    "title": "女高中生",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A5%B3%E9%AB%98%E4%B8%AD%E7%94%9F/page/{{page}}"
+   },
+   {
+    "title": "4小时以上",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/4%E5%B0%8F%E6%97%B6%E4%BB%A5%E4%B8%8A/page/{{page}}"
+   },
+   {
+    "title": "颜射",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E9%A2%9C%E5%B0%84/page/{{page}}"
+   },
+   {
+    "title": "淫乱",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%B7%AB%E4%B9%B1/page/{{page}}"
+   },
+   {
+    "title": "企划",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%BC%81%E5%88%92/page/{{page}}"
+   },
+   {
+    "title": "业馀",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%B8%9A%E9%A6%80/page/{{page}}"
+   },
+   {
+    "title": "剧情",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%89%A7%E6%83%85/page/{{page}}"
+   },
+   {
+    "title": "手淫",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%89%8B%E6%B7%AB/page/{{page}}"
+   },
+   {
+    "title": "饼",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E9%A5%BC/page/{{page}}"
+   },
+   {
+    "title": "乱伦",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%B9%B1%E4%BC%A6/page/{{page}}"
+   },
+   {
+    "title": "搭讪",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%90%AD%E8%AE%AA/page/{{page}}"
+   },
+   {
+    "title": "妄想",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A6%84%E6%83%B3/page/{{page}}"
+   },
+   {
+    "title": "合集",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%90%88%E9%9B%86/page/{{page}}"
+   },
+   {
+    "title": "恋物癖",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%81%8B%E7%89%A9%E7%99%96/page/{{page}}"
+   },
+   {
+    "title": "姐姐",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A7%90%E5%A7%90/page/{{page}}"
+   },
+   {
+    "title": "纪录片",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%BA%AA%E5%BD%95%E7%89%87/page/{{page}}"
+   },
+   {
+    "title": "仅送货",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%BB%85%E9%80%81%E8%B4%A7/page/{{page}}"
+   },
+   {
+    "title": "偷拍",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%81%B7%E6%8B%8D/page/{{page}}"
+   },
+   {
+    "title": "舔阴",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%88%94%E9%98%B4/page/{{page}}"
+   },
+   {
+    "title": "制服",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%88%B6%E6%9C%8D/page/{{page}}"
+   },
+   {
+    "title": "羞辱",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%BE%9E%E8%BE%B1/page/{{page}}"
+   },
+   {
+    "title": "角色扮演",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%A7%92%E8%89%B2%E6%89%AE%E6%BC%94/page/{{page}}"
+   },
+   {
+    "title": "剃毛",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%89%83%E6%AF%9B/page/{{page}}"
+   },
+   {
+    "title": "OL",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/OL/page/{{page}}"
+   },
+   {
+    "title": "不伦",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%B8%8D%E4%BC%A6/page/{{page}}"
+   },
+   {
+    "title": "女大学生",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A5%B3%E5%A4%A7%E5%AD%A6%E7%94%9F/page/{{page}}"
+   },
+   {
+    "title": "自慰",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%87%AA%E6%85%B0/page/{{page}}"
+   },
+   {
+    "title": "辣妹",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%BE%A3%E5%A6%B9/page/{{page}}"
+   },
+   {
+    "title": "大屁股",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A4%A7%E5%B1%81%E8%82%A1/page/{{page}}"
+   },
+   {
+    "title": "小只马",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%B0%8F%E5%8F%AA%E9%A9%AC/page/{{page}}"
+   },
+   {
+    "title": "按摩棒",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%8C%89%E6%91%A9%E6%A3%92/page/{{page}}"
+   },
+   {
+    "title": "拘束",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%8B%98%E6%9D%9F/page/{{page}}"
+   },
+   {
+    "title": "全高清 (FHD)",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%85%A8%E9%AB%98%E6%B8%85%20%28FHD%29/page/{{page}}"
+   },
+   {
+    "title": "羞耻",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%BE%9E%E8%80%BB/page/{{page}}"
+   },
+   {
+    "title": "好屁股",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A5%BD%E5%B1%81%E8%82%A1/page/{{page}}"
+   },
+   {
+    "title": "出道作",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%87%BA%E9%81%93%E4%BD%9C/page/{{page}}"
+   },
+   {
+    "title": "美丽的胸部",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%BE%8E%E4%B8%BD%E7%9A%84%E8%83%B8%E9%83%A8/page/{{page}}"
+   },
+   {
+    "title": "S1 NO.1 STYLE",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/S1%20NO.1%20STYLE/page/{{page}}"
+   },
+   {
+    "title": "Madonna",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/Madonna/page/{{page}}"
+   },
+   {
+    "title": "接吻",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%8E%A5%E5%90%BB/page/{{page}}"
+   },
+   {
+    "title": "强制口交",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%BC%BA%E5%88%B6%E5%8F%A3%E4%BA%A4/page/{{page}}"
+   },
+   {
+    "title": "屁股偏好",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%B1%81%E8%82%A1%E5%81%8F%E5%A5%BD/page/{{page}}"
+   },
+   {
+    "title": "玩具",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E7%8E%A9%E5%85%B7/page/{{page}}"
+   },
+   {
+    "title": "乱交",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%B9%B1%E4%BA%A4/page/{{page}}"
+   },
+   {
+    "title": "女同性恋",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A5%B3%E5%90%8C%E6%80%A7%E6%81%8B/page/{{page}}"
+   },
+   {
+    "title": "未经审查",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%9C%AA%E7%BB%8F%E5%AE%A1%E6%9F%A5/page/{{page}}"
+   },
+   {
+    "title": "淫语",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%B7%AB%E8%AF%AD/page/{{page}}"
+   },
+   {
+    "title": "奇闻趣事",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A5%87%E9%97%BB%E8%B6%A3%E4%BA%8B/page/{{page}}"
+   },
+   {
+    "title": "肛门",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%82%9B%E9%97%A8/page/{{page}}"
+   },
+   {
+    "title": "风俗娘",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E9%A3%8E%E4%BF%97%E5%A8%98/page/{{page}}"
+   },
+   {
+    "title": "泳装",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%B3%B3%E8%A3%85/page/{{page}}"
+   },
+   {
+    "title": "----",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/----/page/{{page}}"
+   },
+   {
+    "title": "已婚女人",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%B7%B2%E5%A9%9A%E5%A5%B3%E4%BA%BA/page/{{page}}"
+   },
+   {
+    "title": "主观视角",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%B8%BB%E8%A7%82%E8%A7%86%E8%A7%92/page/{{page}}"
+   },
+   {
+    "title": "69",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/69/page/{{page}}"
+   },
+   {
+    "title": "丝袜",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E4%B8%9D%E8%A2%9C/page/{{page}}"
+   },
+   {
+    "title": "捆绑",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%8D%86%E7%BB%91/page/{{page}}"
+   },
+   {
+    "title": "吹",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%90%B9/page/{{page}}"
+   },
+   {
+    "title": "按摩",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%8C%89%E6%91%A9/page/{{page}}"
+   },
+   {
+    "title": "按摩油",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%8C%89%E6%91%A9%E6%B2%B9/page/{{page}}"
+   },
+   {
+    "title": "指插",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%8C%87%E6%8F%92/page/{{page}}"
+   },
+   {
+    "title": "各种职业",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%90%84%E7%A7%8D%E8%81%8C%E4%B8%9A/page/{{page}}"
+   },
+   {
+    "title": "校服",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%A0%A1%E6%9C%8D/page/{{page}}"
+   },
+   {
+    "title": "原来的",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%8E%9F%E6%9D%A5%E7%9A%84/page/{{page}}"
+   },
+   {
+    "title": "贫乳",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%B4%AB%E4%B9%B3/page/{{page}}"
+   },
+   {
+    "title": "超薄格",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E8%B6%85%E8%96%84%E6%A0%BC/page/{{page}}"
+   },
+   {
+    "title": "母亲",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%AF%8D%E4%BA%B2/page/{{page}}"
+   },
+   {
+    "title": "极限高潮",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E6%9E%81%E9%99%90%E9%AB%98%E6%BD%AE/page/{{page}}"
+   },
+   {
+    "title": "姐妹",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A7%90%E5%A6%B9/page/{{page}}"
+   },
+   {
+    "title": "女教师",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%A5%B3%E6%95%99%E5%B8%88/page/{{page}}"
+   },
+   {
+    "title": "吞精",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%90%9E%E7%B2%BE/page/{{page}}"
+   },
+   {
+    "title": "巨乳偏好",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%B7%A8%E4%B9%B3%E5%81%8F%E5%A5%BD/page/{{page}}"
+   },
+   {
+    "title": "HHHグループ",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/HHH%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97/page/{{page}}"
+   },
+   {
+    "title": "年糕",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E5%B9%B4%E7%B3%95/page/{{page}}"
+   },
+   {
+    "title": "SM",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/SM/page/{{page}}"
+   },
+   {
+    "title": "ティッシュ",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E3%83%86%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5/page/{{page}}"
+   },
+   {
+    "title": "野外露出",
+    "url": "https://lissav.sbs/asian/zh-CN/videos/genre/%E9%87%8E%E5%A4%96%E9%9C%B2%E5%87%BA/page/{{page}}"
+   }
+  ],
+  "list": ".streamit-video-card",
+  "fields": {
+   "name": ".streamit-video-card__title a@text",
+   "bookUrl": "a.streamit-video-card__media-link@href",
+   "coverUrl": "img.streamit-video-card__thumb@src",
+   "kind": ".streamit-video-card__edition@text"
+  }
+ },
+ "enabled": true,
+ "enabledExplore": true,
+ "js": "function lsDetail(ctx){\n  var b = String((ctx && ctx.body) || '');\n  var m = b.match(/var videoUid = \"([^\"]+)\"/);\n  var uid = m ? m[1] : '';\n  var title = '';\n  var tm = b.match(/<title>[^|]*\\|\\s*([^<]*)<\\/title>/);\n  if (tm) { title = tm[1].trim(); }\n  var cover = '';\n  var cm = b.match(/property=\"og:image\" content=\"([^\"]+)\"/);\n  if (cm) { cover = cm[1]; }\n  var desc = '';\n  var dm = b.match(/property=\"og:description\" content=\"([^\"]*)\"/);\n  if (dm) { desc = dm[1]; }\n  return {name: title, coverUrl: cover, intro: desc, videoUid: uid};\n}\nfunction lsUrl(ctx){\n  var base0 = 'https://lissav.sbs';\n  var pg = String((ctx && (ctx.body||(ctx.vars&&ctx.vars.__page))) || '');\n  var u0 = String((ctx && ctx.chapter && ctx.chapter.url) || (ctx && ctx.book && ctx.book.bookUrl) || '');\n  if (!pg && u0) {\n    var rp = http.get(u0, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36', 'Referer': base0 + '/' }, timeout: 15000 });\n    pg = String((rp && rp.body) || '');\n  }\n  var m = pg.match(/var videoUid = \"([^\"]+)\"/);\n  if (!m) { return ''; }\n  var uid = m[1];\n  var base = 'https://lissav.sbs';\n  var api = base + '/asian/zh-CN/api/video/stream?video_uid=' + uid;\n  var r = http.get(api, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36', 'Accept': 'application/json', 'Referer': base + '/asian/zh-CN/' }, timeout: 12000 });\n  var raw = String((r && r.body) || '');\n  if (!raw) { return ''; }\n  var j = null;\n  try { j = JSON.parse(raw); } catch (e) { return ''; }\n  var pl = (j && j.playlist) || [];\n  for (var i = 0; i < pl.length; i++) {\n    var u = String(pl[i].url || '');\n    if (u && u.indexOf('.m3u8') >= 0) {\n      ctx.__sign = String(pl[i].urlSign || '');\n      return u;\n    }\n  }\n  return '';\n}\nfunction lsContent(ctx){\n  var b = String((ctx && ctx.body) || '');\n  var m = b.match(/var videoUid = \"([^\"]+)\"/);\n  if (!m) { return ''; }\n  var uid = m[1];\n  var zone = 'asian';\n  var base = 'https://lissav.sbs';\n  var api = base + '/' + zone + '/zh-CN/api/video/stream?video_uid=' + uid;\n  var r = http.get(api, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36', 'Accept': 'application/json', 'Referer': base + '/' + zone + '/zh-CN/' }, timeout: 12000 });\n  var raw = String((r && r.body) || '');\n  if (!raw) { return ''; }\n  var j = null;\n  try { j = JSON.parse(raw); } catch (e) { return ''; }\n  var pl = (j && j.playlist) || [];\n  for (var i = 0; i < pl.length; i++) {\n    var u = String(pl[i].url || '');\n    if (u && u.indexOf('.m3u8') >= 0) {\n      var sg = String(pl[i].urlSign || '');\n      var hdr = '{\"Referer\":\"' + base + '/\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\"';\n      if (sg) { hdr = hdr + ',\"Accept\":\"*/*;sign=' + sg + '\"'; }\n      hdr = hdr + '}';\n      return u + ',{\"headers\":' + hdr + '}';\n    }\n  }\n  return '';\n}\n"
+}

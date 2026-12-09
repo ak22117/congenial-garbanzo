@@ -2,21 +2,21 @@
  "sourceFormat": "native",
  "version": 1,
  "name": "非凡短剧",
- "url": "https://cj.ffzyapi.com",
+ "url": "https://api.ffzyapi.com",
  "type": "video",
  "group": "渡·影视",
- "comment": "基于苹果CMS v10 标准采集接口（ac=detail）。分类含「短剧」共约 1.98 万部 / 994 页；vod_play_url 里是可直接播放的 m3u8。",
+ "comment": "基于苹果CMS v10 标准采集接口（ac=detail）。分类含「短剧」共约 1.98 万部 / 994 页；vod_play_url 里是可直接播放的 m3u8。\n【2026-11-26 实测】原采集域 cj.ffzyapi.com 已 ECONNREFUSED；实测 api.ffzyapi.com 可用（搜索「剑来」2 条、type_name 正常），源地址已换。",
  "headers": {
   "User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
   "Accept": "application/json,text/plain,*/*;q=0.8"
  },
- "js": "const SITE = 'https://cj.ffzyapi.com';\nfunction episodes(d) {\n  const arr = d && d.list ? d.list : [];\n  const it = arr.length ? arr[0] : null;\n  if (!it) return [];\n  const groups = String(it.vod_play_url || '').split('$$$');\n  let best = null;\n  let bestScore = -1;\n  for (let i = 0; i < groups.length; i++) {\n    const parts = groups[i].split('#');\n    const list = [];\n    let hls = 0;\n    for (let j = 0; j < parts.length; j++) {\n      const e = parts[j];\n      const k = e.indexOf('$');\n      if (k <= 0) continue;\n      const name = e.slice(0, k).trim();\n      const url = e.slice(k + 1).trim();\n      if (!name || !url) continue;\n      if (url.indexOf('.m3u8') >= 0) hls += 1;\n      list.push({ title: name, url: url });\n    }\n    if (!list.length) continue;\n    const score = list.length + (hls === list.length ? 100000 : (hls > 0 ? 50000 : 0));\n    if (score > bestScore) { bestScore = score; best = list; }\n  }\n  return best || [];\n}",
+ "js": "const SITE = 'https://api.ffzyapi.com';\nfunction episodes(d) {\n  const arr = d && d.list ? d.list : [];\n  const it = arr.length ? arr[0] : null;\n  if (!it) return [];\n  const groups = String(it.vod_play_url || '').split('$$$');\n  let best = null;\n  let bestScore = -1;\n  for (let i = 0; i < groups.length; i++) {\n    const parts = groups[i].split('#');\n    const list = [];\n    let hls = 0;\n    for (let j = 0; j < parts.length; j++) {\n      const e = parts[j];\n      const k = e.indexOf('$');\n      if (k <= 0) continue;\n      const name = e.slice(0, k).trim();\n      const url = e.slice(k + 1).trim();\n      if (!name || !url) continue;\n      if (url.indexOf('.m3u8') >= 0) hls += 1;\n      list.push({ title: name, url: url });\n    }\n    if (!list.length) continue;\n    const score = list.length + (hls === list.length ? 100000 : (hls > 0 ? 50000 : 0));\n    if (score > bestScore) { bestScore = score; best = list; }\n  }\n  return best || [];\n}",
  "search": {
   "url": "{{source.url}}/api.php/provide/vod/?ac=detail&wd={{urlencode(key)}}&pg={{page}}",
   "list": "$.list[*]",
   "fields": {
    "name": "$.vod_name",
-   "bookUrl": "= 'https://cj.ffzyapi.com/api.php/provide/vod/?ac=detail&ids=' + $.vod_id",
+   "bookUrl": "= 'https://api.ffzyapi.com/api.php/provide/vod/?ac=detail&ids=' + $.vod_id",
    "coverUrl": "$.vod_pic",
    "author": "$.vod_actor",
    "kind": "$.type_name",
@@ -79,7 +79,7 @@
   "list": "$.list[*]",
   "fields": {
    "name": "$.vod_name",
-   "bookUrl": "= 'https://cj.ffzyapi.com/api.php/provide/vod/?ac=detail&ids=' + $.vod_id",
+   "bookUrl": "= 'https://api.ffzyapi.com/api.php/provide/vod/?ac=detail&ids=' + $.vod_id",
    "coverUrl": "$.vod_pic",
    "author": "$.vod_actor",
    "kind": "$.type_name",
@@ -110,5 +110,7 @@
   "url": "= ''",
   "video": "= chapter.url",
   "mediaError": "= '这一集没有播放地址'"
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

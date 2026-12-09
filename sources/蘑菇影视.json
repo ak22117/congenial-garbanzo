@@ -82,5 +82,7 @@
   },
   "video": "= startsWith(u, 'http') ? u : ''",
   "fail": "= raw == '' ? '播放页未取到 player_aaaa（站点结构可能变化）' : ''"
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }
