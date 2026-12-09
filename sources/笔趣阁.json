@@ -182,5 +182,7 @@
   ],
   "script": "bqExplore",
   "retry": 1
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

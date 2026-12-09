@@ -1,0 +1,311 @@
+{
+ "sourceFormat": "native",
+ "version": 1,
+ "name": "小六番茄",
+ "url": "https://fq.neeao.dpdns.org",
+ "group": "渡",
+ "comment": "【2026-11-10 检测：TLS 层被拒】DNS 正常（fq.neeao.dpdns.org → 104.21.31.178，Cloudflare），但 TLS 握手阶段被 RST，浏览器打开返回 -101。三次尝试结果一致。可能是站点风控或本机 IP 被拦截，需换网络环境复测。\n\n—— 原 comment ——\n由 Legado 兼容格式按《公共书源规则开发文档》迁移而来的原生书源：全部声明式规则，无 JavaScript。模式/频道是发现页顶部筛选项（也可在书源设置修改），听书音色在听书页选择，登录在书源设置里用内置浏览器登录番茄（也可手动填 sessionid）。依赖 fqapi 中转服务，服务器可在书源设置里更换。段评气泡由应用绘制，正文插图保留在行内。短剧/漫剧的视频载荷在 CDN 上是加密的，播放地址优先取接口返回的 video_url_decrypt 解密中转（video_url_proxy 次之，直链 content 仅作兜底）。目录与正文按书籍类型请求对应的内容接口（tab=小说/听书/漫画/短剧/漫剧）。",
+ "type": "text",
+ "enabled": true,
+ "enabledExplore": true,
+ "vars": [
+  {
+   "key": "server",
+   "label": "服务器",
+   "default": "https://fq.neeao.dpdns.org"
+  },
+  {
+   "key": "mode",
+   "label": "模式",
+   "options": [
+    "小说模式",
+    "听书模式",
+    "漫画模式",
+    "短剧模式",
+    "短篇模式",
+    "漫剧模式"
+   ],
+   "default": "小说模式",
+   "filter": true
+  },
+  {
+   "key": "channel",
+   "label": "频道",
+   "options": [
+    "男频",
+    "女频",
+    "出版"
+   ],
+   "default": "男频",
+   "filter": true
+  },
+  {
+   "key": "token",
+   "label": "手动登录Token(填sessionid值)",
+   "default": ""
+  },
+  {
+   "key": "dp",
+   "label": "段评开关(1开/0关)",
+   "default": "1"
+  },
+  {
+   "key": "cp",
+   "label": "章评开关(1开/0关)",
+   "default": "1"
+  },
+  {
+   "key": "bk",
+   "label": "书评开关(1开/0关)",
+   "default": "1"
+  }
+ ],
+ "lib": "fn tagList(value) {\n  if (typeOf(value) == 'list') { return value }\n  let s = str(value)\n  if (startsWith(s, '[')) {\n    let parsed = json(s)\n    if (typeOf(parsed) == 'list') { return parsed }\n    return []\n  }\n  let out = []\n  for part in split(s, '、') {\n    for piece in split(part, ',') {\n      push(out, piece)\n    }\n  }\n  return out\n}\n\nfn cleanText(s) {\n  let t = replace(s, '<br\\\\s*/?>', '\\n', 'gi')\n  t = replace(t, '</p>', '\\n', 'gi')\n  t = replace(t, '<p[^>]*>', '', 'gi')\n  t = replace(t, '<h[1-6][^>]*>', '\\n', 'gi')\n  t = replace(t, '</h[1-6]>', '\\n', 'gi')\n  t = replace(t, '<div[^>]*>', '\\n', 'gi')\n  t = replace(t, '</div>', '', 'gi')\n  t = replace(t, '<li[^>]*>', '\\n', 'gi')\n  t = replace(t, '</li>', '', 'gi')\n  t = replace(t, '<(?!img\\\\b)[^>]+>', '', 'gi')\n  t = htmlDecode(t)\n  t = replace(t, '\\\\n{3,}', '\\n\\n', 'g')\n  return trim(t)\n}\n\nfn paraCounts(text, paras) {\n  let lines = split(text, '\\n')\n  let out = []\n  let k = 0\n  for line in lines {\n    if (test(line, '<img')) {\n      push(out, 0)\n    } else {\n      push(out, default(paras[str(k)], paras[int(k)], 0))\n      k = k + 1\n    }\n  }\n  return out\n}",
+ "login": {
+  "url": "https://fanqienovel.com/",
+  "cookies": [
+   "sessionid"
+  ],
+  "check": {
+   "url": "https://fanqienovel.com/api/user/info/v2",
+   "headers": {
+    "Cookie": "sessionid={{default(cookie('https://fanqienovel.com/', 'sessionid'), vars.token)}}"
+   },
+   "ok": "= data.code == 0",
+   "name": "= data.data.name"
+  }
+ },
+ "voices": [
+  {
+   "id": "1",
+   "name": "甜美少女"
+  },
+  {
+   "id": "2",
+   "name": "清亮青叔"
+  },
+  {
+   "id": "4",
+   "name": "成熟大叔"
+  },
+  {
+   "id": "5",
+   "name": "开朗青年"
+  },
+  {
+   "id": "6",
+   "name": "温柔淑女"
+  },
+  {
+   "id": "8",
+   "name": "风雅青叔"
+  },
+  {
+   "id": "12",
+   "name": "清纯少女"
+  },
+  {
+   "id": "17",
+   "name": "磁性青叔"
+  },
+  {
+   "id": "27",
+   "name": "推文女声"
+  },
+  {
+   "id": "28",
+   "name": "亲切姐姐"
+  },
+  {
+   "id": "29",
+   "name": "儒雅大叔"
+  },
+  {
+   "id": "30",
+   "name": "优雅御姐"
+  },
+  {
+   "id": "31",
+   "name": "斯文青叔"
+  },
+  {
+   "id": "32",
+   "name": "知性主播"
+  },
+  {
+   "id": "51",
+   "name": "多人对话"
+  },
+  {
+   "id": "74",
+   "name": "成熟升级"
+  },
+  {
+   "id": "90",
+   "name": "多人配乐"
+  },
+  {
+   "id": "100",
+   "name": "俏皮御姐"
+  },
+  {
+   "id": "103",
+   "name": "双音灵动"
+  },
+  {
+   "id": "105",
+   "name": "王明军音"
+  },
+  {
+   "id": "110",
+   "name": "双角对话"
+  },
+  {
+   "id": "115",
+   "name": "从容淑女"
+  }
+ ],
+ "let": {
+  "sessionCookie": "= default(cookie('https://fanqienovel.com/', 'sessionid'), vars.token)",
+  "tab": "= vars.mode == '小说模式' && vars.channel == '出版' ? '出版' : replaceText(vars.mode, '模式', '')",
+  "sourceType": "= vars.channel == '男频' ? '男频' : '女频'",
+  "tabType": "= lookup({'小说模式': '3', '听书模式': '2', '漫画模式': '8', '短剧模式': '11', '短篇模式': '3', '漫剧模式': '19'}, vars.mode, '3')",
+  "shortParam": "= vars.mode == '短篇模式' ? '&short=1' : ''"
+ },
+ "actions": [
+  {
+   "label": "🎚 服务器检查",
+   "url": "{{vars.server}}/api/search?key=%E7%95%AA%E8%8C%84&offset=0&tab_type=3",
+   "message": "= (data.code == 200 || data.code == 0) ? '✅ 服务器连接正常\\n' + vars.server : '❌ 服务器异常（code=' + str(data.code) + '）'"
+  }
+ ],
+ "search": {
+  "url": "= test(key, '^\\d{19}$') ? '' : vars.server + '/api/search?key=' + urlencode(key) + '&offset=' + str((page - 1) * 10) + '&tab_type=' + tabType + shortParam",
+  "script": "fq2Search"
+ },
+ "explore": {
+  "menus": [
+   {
+    "title": "个人中心",
+    "when": "= sessionCookie"
+   },
+   {
+    "title": "我的书架",
+    "url": "{{vars.server}}/api/user/bookshelf",
+    "headers": {
+     "Cookie": "sessionid={{sessionCookie}}"
+    },
+    "when": "= sessionCookie"
+   },
+   {
+    "title": "首页推荐",
+    "url": "{{vars.server}}/api/discover/home",
+    "headers": {
+     "Cookie": "sessionid={{sessionCookie}}"
+    },
+    "when": "= sessionCookie"
+   },
+   {
+    "title": "猜你喜欢",
+    "url": "{{vars.server}}/api/user/recommend",
+    "headers": {
+     "Cookie": "sessionid={{sessionCookie}}"
+    },
+    "when": "= sessionCookie"
+   },
+   {
+    "title": "阅读历史",
+    "url": "{{vars.server}}/api/user/history",
+    "headers": {
+     "Cookie": "sessionid={{sessionCookie}}"
+    },
+    "when": "= sessionCookie"
+   }
+  ],
+  "dynamicMenus": {
+   "url": "{{vars.server}}/api/discover/style?tab={{urlencode(tab)}}&source_type={{urlencode(sourceType)}}",
+   "list": "$.data[*]",
+   "title": "$.title",
+   "target": "= $.url ? replaceText(startsWith($.url, 'http') ? $.url : vars.server + $.url, '{{page}}', str(page)) : ''"
+  },
+  "list": "= $.data.books || $.data.items || (typeOf($.data) == 'list' ? $.data : [])",
+  "fields": {
+   "name": "$.book_name||$.name||$.title",
+   "author": "$.author",
+   "bookUrl": "{{vars.server}}/api/detail?book_id={{$.book_id}}",
+   "coverUrl": "$.cover||$.thumb_url",
+   "intro": "= replaceText(default($.abstract, $.intro, ''), '\\n', '')",
+   "kind": "= $.status",
+   "wordCount": "= ($.tab == '短剧' || $.tab == '漫剧') ? (($.episode_cnt || $.word_count || $.word_number) ? default($.episode_cnt, $.word_count, $.word_number) + '集' : '') : (($.word_count || $.word_number) ? default($.word_count, $.word_number) + '字' : '')",
+   "type": "= $.tab == '听书' ? 'audio' : $.tab == '漫画' ? 'comic' : ($.tab == '短剧' || $.tab == '漫剧') ? 'video' : ''"
+  }
+ },
+ "detail": {
+  "let": {
+   "d": "= data.data ?? data",
+   "tags": "= join(compact(concat(tagList(d.category), tagList(d.tags), tagList(d.pure_category_tags))), '、')",
+   "updated": "= (d.last_chapter_update_time ?? d.last_publish_time) ? formatDate(d.last_chapter_update_time ?? d.last_publish_time, 'yyyy-MM-dd HH:mm') : ''"
+  },
+  "fields": {
+   "name": "= d.name",
+   "author": "= d.author",
+   "coverUrl": "= d.cover",
+   "tocUrl": "{{vars.server}}/api/book?book_id={{d.book_id}}",
+   "type": "= d.book_type == 2 ? 'audio' : d.book_type == 8 ? 'comic' : (d.book_type == 11 || d.book_type == 19) ? 'video' : 'text'",
+   "kind": "= join(compact([d.category, d.status, d.score ? d.score + '分' : '', (d.book_type == 11 || d.book_type == 19) ? ((d.chapter_number || d.serial_count) ? default(d.chapter_number, d.serial_count) + '集' : '') : ((d.word_count || d.word_number) ? default(d.word_count, d.word_number) + '字' : '')]), '\\n')",
+   "wordCount": "= (d.book_type == 11 || d.book_type == 19) ? ((d.chapter_number || d.serial_count) ? default(d.chapter_number, d.serial_count) + '集' : '') : ((d.word_count || d.word_number) ? default(d.word_count, d.word_number) + '字' : '')",
+   "intro": "= default(d.intro, d.abstract, d.book_abstract_v2, d.video_desc, '暂无作品简介') + '\\n\\n作品信息\\n' + join(compact(['状态：' + (d.creation_status == 1 ? '完结' : '连载'), (d.word_number || d.word_count) ? '字数：' + ((d.word_number || d.word_count) >= 10000 ? str(round((d.word_number || d.word_count) / 10000, 1)) + '万字' : str(d.word_number || d.word_count) + '字') : '', d.score ? '评分：' + str(d.score) + '分' : '', d.author ? '作者：' + d.author : '', d.last_chapter_title ? '最新章节：' + d.last_chapter_title : '', updated ? '更新时间：' + updated : '', tags ? '标签：' + tags : '']), '\\n')"
+  },
+  "keep": {
+   "bookId": "= d.book_id",
+   "contentTab": "= d.book_type == 2 ? '听书' : d.book_type == 8 ? '漫画' : (d.book_type == 11 || d.book_type == 19) ? (vars.mode == '漫剧模式' ? '漫剧' : '短剧') : vars.mode == '听书模式' ? '听书' : vars.mode == '漫画模式' ? '漫画' : vars.mode == '漫剧模式' ? '漫剧' : '小说'"
+  }
+ },
+ "toc": {
+  "let": {
+   "d": "= data.data ?? data"
+  },
+  "list": "= flatMap(default(d.volumes, []), v => concat([{volume: v.title}], v.chapters))",
+  "fields": {
+   "title": "= default($.volume, $.title)",
+   "url": "= $.item_id ? vars.server + '/api/content?tab=' + default(book.vars.contentTab, (vars.mode == '听书模式' ? '听书' : vars.mode == '漫画模式' ? '漫画' : vars.mode == '短剧模式' ? '短剧' : vars.mode == '漫剧模式' ? '漫剧' : '小说')) + '&item_id=' + $.item_id + '&book_id=' + default(book.vars.bookId, match(book.bookUrl, 'book_id=(\\d+)', 1)) : ''",
+   "isVolume": "= $.volume != null",
+   "tag": "= ($.word_count ? $.word_count + '字' : '') + ($.update_time ? ' · ' + formatDate($.update_time, 'yyyy-MM-dd') : '')"
+  }
+ },
+ "content": {
+  "let": {
+   "d": "= data.data ?? data",
+   "itemId": "= match(chapter.url, 'item_id=([^&]+)', 1)",
+   "bookId": "= default(book.vars.bookId, match(book.bookUrl, 'book_id=(\\d+)', 1))",
+   "text0": "= default(d.content, '')",
+   "text1": "= replace(text0, '\\[\\[IMG:(\\d+)\\]\\]', m => get(d.images, int(m[1])) ? '<img src=\"' + vars.server + '/api/media/stream?url=' + urlencode(replaceText(get(d.images, int(m[1])).url, '&amp;', '&')) + '\">' : '', 'g')",
+   "firstLine": "= replace(stripHtml(slice(text1, 0, indexOf(text1 + '\\n', '\\n'))), '\\s', '', 'g')",
+   "titleNorm": "= replace(stripHtml(chapter.title), '\\s', '', 'g')",
+   "text2": "= (firstLine && ((titleNorm && (firstLine == titleNorm || contains(firstLine, titleNorm))) || test(firstLine, '^第[0-9零一二三四五六七八九十百千万两]+[章节回卷集]') || test(firstLine, '^(序章|楔子|序幕|番外|尾声|后记|前言|引子)'))) ? slice(text1, indexOf(text1 + '\\n', '\\n') + 1) : text1",
+   "text3": "= cleanText(text2)"
+  },
+  "text": "= text3",
+  "images": "= len(d.images) > 0 ? map(d.images, x => vars.server + '/api/comic/image?url=' + urlencode(replaceText(default(x.url, ''), '&amp;', '&')) + '&key=' + urlencode(default(d.encrypt_key, '')) + '&md5=' + urlencode(default(x.md5, ''))) : matchAll(default(d.content, ''), '<img[^>]+src=\"([^\"]+)\"', 1)",
+  "fetch": {
+   "toned": {
+    "when": "= book.vars.custom",
+    "url": "{{vars.server}}/api/content?tab=听书&item_id={{itemId}}&book_id={{bookId}}&tone_id={{book.vars.custom}}"
+   }
+  },
+  "audio": "= toned ? (toned.data.content_proxy ? vars.server + toned.data.content_proxy : default(toned.data.content, '')) : (d.content_proxy ? vars.server + d.content_proxy : default(d.content, ''))",
+  "video": "= d.content_proxy ? vars.server + d.content_proxy : (d.video.video_url_decrypt ? vars.server + d.video.video_url_decrypt : (d.video.video_url_proxy ? vars.server + d.video.video_url_proxy : default(d.content, '')))",
+  "mediaError": "= '无法获取播放地址，请刷新重试；若始终失败，请更换服务器或到项目页面用网页播放器观看'",
+  "comments": {
+   "when": "= vars.dp != '0' || vars.cp != '0'",
+   "stats": {
+    "url": "{{vars.server}}/api/para_comment/stats?chapter_id={{itemId}}&book_id={{bookId}}"
+   },
+   "counts": "= vars.dp != '0' ? paraCounts(text3, stats.data.paras) : {}",
+   "paragraphUrl": "{{vars.server}}/paragraph-comment.html?book_id={{bookId}}&item_id={{itemId}}&para_index={{para.index}}&para_text={{urlencode(para.text)}}",
+   "chapterUrl": "= vars.cp != '0' ? vars.server + '/comment-viewer.html?book_id=' + bookId + '&item_id=' + itemId + '&chapter_tog=true&api_base=' + urlencode(vars.server) : ''",
+   "max": 60
+  }
+ },
+ "js": "function fq2Search(ctx) {\n  var key = String((ctx && ctx.key) || '').trim();\n  var page = Number((ctx && ctx.page) || 1) || 1;\n  var sv = String((ctx && ctx.vars && ctx.vars.server) || 'https://fq.neeao.dpdns.org');\n  var out = [];\n  // 纯数字 19 位：直接按 book_id 查详情\n  if (/^\\d{19}$/.test(key)) {\n    var one = fq2One(sv, key, '');\n    if (one) { out.push(one); }\n    return out;\n  }\n  var tabType = '0';\n  try {\n    if (ctx && ctx.vars) {\n      var mm = String(ctx.vars.mode || '');\n      if (mm.indexOf('听书') >= 0) { tabType = '1'; }\n      else if (mm.indexOf('漫画') >= 0) { tabType = '2'; }\n    }\n  } catch (e0) {}\n  try {\n    var r = http.get(sv + '/api/search?key=' + encodeURIComponent(key) + '&offset=' + ((page - 1) * 10) + '&tab_type=' + tabType, { timeout: 15000 });\n    if (!r || !r.ok) { return out; }\n    var j = JSON.parse(r.body);\n    var arr = ((j.data || {}).list) || [];\n    for (var i = 0; i < arr.length; i++) {\n      var b = arr[i] || {};\n      var it = fq2One(sv, b.book_id, b);\n      if (it && it.name) { out.push(it); }\n    }\n  } catch (e) {}\n  return out;\n}\n\nfunction fq2One(sv, id, b) {\n  id = String(id || '');\n  if (!id) { return null; }\n  b = b || {};\n  var name = String(b.name || '');\n  var author = String(b.author || '');\n  var cover = String(b.cover || '');\n  var intro = String(b.intro || '');\n  var kind = String(b.category || '');\n  var wc = b.word_count || b.word_number || 0;\n  var lc = '';\n  try {\n    var dr = http.get(sv + '/api/detail?book_id=' + id, { timeout: 12000 });\n    if (dr && dr.ok) {\n      var dj = JSON.parse(dr.body);\n      var dd = dj.data || dj;\n      if (!name) { name = String(dd.name || ''); }\n      if (!author) { author = String(dd.author || ''); }\n      if (!cover) { cover = String(dd.cover || ''); }\n      if (!intro) { intro = String(dd.intro || ''); }\n      if (!kind) { kind = String(dd.category || ''); }\n      if (!wc) { wc = dd.word_count || dd.word_number || 0; }\n      lc = String(dd.last_chapter_title || '');\n    }\n  } catch (e1) {}\n  if (!name) { return null; }\n  return {\n    name: name,\n    author: author,\n    coverUrl: cover,\n    intro: String(intro).replace(/\\n/g, ''),\n    kind: kind,\n    wordCount: wc ? String(wc) + '字' : '',\n    lastChapter: lc,\n    bookUrl: sv + '/api/detail?book_id=' + id\n  };\n}"
+}

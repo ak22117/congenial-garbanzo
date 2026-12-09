@@ -1,0 +1,437 @@
+{
+ "sourceFormat": "native",
+ "version": 1,
+ "name": "小六书旗",
+ "url": "https://shuqi.neeao.dpdns.org",
+ "group": "渡",
+ "comment": "【2026-11-10 检测：TLS 层被拒】DNS 正常（shuqi.neeao.dpdns.org → 104.21.31.178，Cloudflare），但 TLS 握手阶段被 RST，浏览器打开返回 -101。与小六番茄同一作者、同一 DNS 服务，疑为同一原因。\n\n—— 原 comment ——\n请勿用于下载。小说/听书/短剧/漫剧四合一，模式在书源设置或发现页顶部切换；段评与章评入口由应用绘制，可在书源设置里关闭评论。",
+ "type": "text",
+ "enabled": true,
+ "enabledExplore": true,
+ "rate": "3",
+ "vars": [
+  {
+   "key": "mode",
+   "label": "模式",
+   "options": [
+    "小说",
+    "听书",
+    "短剧",
+    "漫剧"
+   ],
+   "default": "小说",
+   "filter": true
+  },
+  {
+   "key": "comments",
+   "label": "评论",
+   "options": [
+    "开",
+    "关"
+   ],
+   "default": "开"
+  }
+ ],
+ "let": {
+  "m": "= lookup({'小说': 'novel', '听书': 'audio', '短剧': 'drama', '漫剧': 'animated'}, vars.mode, 'novel')"
+ },
+ "lib": "fn paraId(n) {\n  let digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'\n  let s = ''\n  while (n > 0) {\n    s = substring(digits, n % 36, n % 36 + 1) + s\n    n = int(n / 36)\n  }\n  return 'p' + padStart(s, 3, '0')\n}",
+ "search": {
+  "url": "{{source.url}}/api/search?keyword={{urlencode(key)}}&page={{page}}",
+  "list": "$.data.list[*]",
+  "fields": {
+   "name": "$.bookName",
+   "author": "$.author",
+   "kind": "= join(compact([$.firstCategory, $.category]), '/')",
+   "intro": "$.desc",
+   "coverUrl": "$.imgUrl",
+   "wordCount": "= $.words ? ($.words > 10000 ? round($.words / 10000, 1) + '万字' : str($.words) + '字') : ''",
+   "status": "= str($.status) == '1' ? '连载' : '完结'",
+   "lastChapter": "$.latestChapter.chapterName",
+   "bookUrl": "= source.url + '/api/book/' + $.bookId"
+  }
+ },
+ "explore": {
+  "menus": [
+   {
+    "title": "玄幻",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E7%8E%84%E5%B9%BB&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "武侠",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E6%AD%A6%E4%BE%A0&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "仙侠",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E4%BB%99%E4%BE%A0&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "都市",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E9%83%BD%E5%B8%82&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "军事",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E5%86%9B%E4%BA%8B&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "历史",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E5%8E%86%E5%8F%B2&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "游戏",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E6%B8%B8%E6%88%8F&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "科幻",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E7%A7%91%E5%B9%BB&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "悬疑",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E6%82%AC%E7%96%91&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "同人",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E5%90%8C%E4%BA%BA&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "现代言情",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E7%8E%B0%E4%BB%A3%E8%A8%80%E6%83%85&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "古代言情",
+    "url": "/api/aggregate/list?t=novel&kind=category&id=%E5%8F%A4%E4%BB%A3%E8%A8%80%E6%83%85&page={{page}}",
+    "when": "= vars.mode == '小说'"
+   },
+   {
+    "title": "多角色听书",
+    "url": "/api/aggregate/list?t=audio&id=174&page={{page}}",
+    "when": "= vars.mode == '听书'"
+   },
+   {
+    "title": "火爆完结",
+    "url": "/api/aggregate/list?t=audio&id=130&page={{page}}",
+    "when": "= vars.mode == '听书'"
+   },
+   {
+    "title": "为你推荐",
+    "url": "/api/aggregate/list?t=audio&id=53&page={{page}}",
+    "when": "= vars.mode == '听书'"
+   },
+   {
+    "title": "推荐",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=0&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "脑洞",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610873&tag_name=%E8%84%91%E6%B4%9E&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "重生",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610819&tag_name=%E9%87%8D%E7%94%9F&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "穿越",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610811&tag_name=%E7%A9%BF%E8%B6%8A&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "逆袭",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610807&tag_name=%E9%80%86%E8%A2%AD&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "爽文",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610810&tag_name=%E7%88%BD%E6%96%87&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "都市",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610812&tag_name=%E9%83%BD%E5%B8%82&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "大女主",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610842&tag_name=%E5%A4%A7%E5%A5%B3%E4%B8%BB&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "情感",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610818&tag_name=%E6%83%85%E6%84%9F&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "战神",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610809&tag_name=%E6%88%98%E7%A5%9E&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "普通人",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610822&tag_name=%E6%99%AE%E9%80%9A%E4%BA%BA&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "爱恨情仇",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610860&tag_name=%E7%88%B1%E6%81%A8%E6%83%85%E4%BB%87&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "大佬",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610823&tag_name=%E5%A4%A7%E4%BD%AC&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "强者归来",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610848&tag_name=%E5%BC%BA%E8%80%85%E5%BD%92%E6%9D%A5&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "虐渣打脸",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610858&tag_name=%E8%99%90%E6%B8%A3%E6%89%93%E8%84%B8&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "正剧",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610871&tag_name=%E6%AD%A3%E5%89%A7&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "甜宠",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610874&tag_name=%E7%94%9C%E5%AE%A0&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "虐恋",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610876&tag_name=%E8%99%90%E6%81%8B&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "豪门",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610847&tag_name=%E8%B1%AA%E9%97%A8&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "总裁",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610877&tag_name=%E6%80%BB%E8%A3%81&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "古装",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610813&tag_name=%E5%8F%A4%E8%A3%85&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "神豪",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610825&tag_name=%E7%A5%9E%E8%B1%AA&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "霸总",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610838&tag_name=%E9%9C%B8%E6%80%BB&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "高手下山",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610850&tag_name=%E9%AB%98%E6%89%8B%E4%B8%8B%E5%B1%B1&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "玄幻",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610815&tag_name=%E7%8E%84%E5%B9%BB&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "天才",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610833&tag_name=%E5%A4%A9%E6%89%8D&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "暧昧",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610875&tag_name=%E6%9A%A7%E6%98%A7&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "扮猪吃虎",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610851&tag_name=%E6%89%AE%E7%8C%AA%E5%90%83%E8%99%8E&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "异能",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610808&tag_name=%E5%BC%82%E8%83%BD&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "复仇",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=drama&id=610856&tag_name=%E5%A4%8D%E4%BB%87&page={{page}}",
+    "when": "= vars.mode == '短剧'"
+   },
+   {
+    "title": "推荐",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=0&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "脑洞",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611109&tag_name=%E8%84%91%E6%B4%9E&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "重生",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611035&tag_name=%E9%87%8D%E7%94%9F&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "穿越",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611034&tag_name=%E7%A9%BF%E8%B6%8A&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "逆袭",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611038&tag_name=%E9%80%86%E8%A2%AD&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "扮猪吃虎",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611073&tag_name=%E6%89%AE%E7%8C%AA%E5%90%83%E8%99%8E&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "异能",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611044&tag_name=%E5%BC%82%E8%83%BD&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "复仇",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611037&tag_name=%E5%A4%8D%E4%BB%87&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "全民",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611260&tag_name=%E5%85%A8%E6%B0%91&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "御兽",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611261&tag_name=%E5%BE%A1%E5%85%BD&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "进化变异",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611086&tag_name=%E8%BF%9B%E5%8C%96%E5%8F%98%E5%BC%82&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "东方玄幻",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611058&tag_name=%E4%B8%9C%E6%96%B9%E7%8E%84%E5%B9%BB&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "系统",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611060&tag_name=%E7%B3%BB%E7%BB%9F&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "热血",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611115&tag_name=%E7%83%AD%E8%A1%80&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "校花",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611025&tag_name=%E6%A0%A1%E8%8A%B1&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "升级",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611262&tag_name=%E5%8D%87%E7%BA%A7&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "娱乐圈",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=610993&tag_name=%E5%A8%B1%E4%B9%90%E5%9C%88&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "恋爱",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611057&tag_name=%E6%81%8B%E7%88%B1&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "非人",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611007&tag_name=%E9%9D%9E%E4%BA%BA&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   },
+   {
+    "title": "灾难",
+    "url": "/api/aggregate/list?t=video&kind=category&mode=animated&id=611062&tag_name=%E7%81%BE%E9%9A%BE&page={{page}}",
+    "when": "= vars.mode == '漫剧'"
+   }
+  ],
+  "list": "$.data.items[*]",
+  "fields": {
+   "name": "$.title",
+   "author": "$.author",
+   "kind": "$.kind",
+   "intro": "$.intro",
+   "coverUrl": "$.cover",
+   "bookUrl": "$.url",
+   "type": "= match($.url, '[?&]t=([a-z]+)', 1)"
+  }
+ },
+ "detail": {
+  "fields": {
+   "name": "$.data.bookName",
+   "author": "$.data.authorName",
+   "kind": "= $.data.className ? str($.data.className) : ''",
+   "intro": "$.data.desc",
+   "coverUrl": "$.data.imgUrl",
+   "wordCount": "= $.data.wordCount ? ($.data.wordCount > 10000 ? round($.data.wordCount / 10000, 1) + '万字' : str($.data.wordCount) + '字') : ''",
+   "status": "= str($.data.stateText) != '' ? str($.data.stateText) : (str($.data.state) == '1' ? '连载' : '完结')",
+   "lastChapter": "$.data.lastChapter",
+   "tocUrl": "= source.url + '/api/book/' + $.data.bookId"
+  }
+ },
+ "toc": {
+  "list": "$.data.chapters[*]",
+  "fields": {
+   "title": "$.name",
+   "url": "$.url"
+  }
+ },
+ "content": {
+  "let": {
+   "bookId": "= match(book.bookUrl, '[?&]id=(\\d+)', 1)",
+   "chapterId": "= match(urldecode(chapter.url), 'chapterId=(\\d+)', 1)"
+  },
+  "text": "$.data.content",
+  "audio": "$.data.content",
+  "video": "$.data.content",
+  "comments": {
+   "when": "= vars.comments != '关'",
+   "stats": {
+    "url": "{{source.url}}/api/reader/paragraphs?bookId={{bookId}}&chapterId={{chapterId}}"
+   },
+   "counts": "= map(stats.data.paragraphs, p => p.commentCount)",
+   "paragraphUrl": "{{source.url}}/comment.html?mode=paragraph&bookId={{bookId}}&chapterId={{chapterId}}&paragraphId={{paraId(para.index + 1)}}&paraText={{urlencode(para.text)}}&count={{para.count}}",
+   "chapterUrl": "{{source.url}}/comment.html?mode=chapter&bookId={{bookId}}&chapterId={{chapterId}}"
+  },
+  "links": [
+   {
+    "label": "本书评论",
+    "url": "{{source.url}}/comment.html?mode=book&bookId={{bookId}}"
+   }
+  ]
+ }
+}
