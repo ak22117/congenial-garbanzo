@@ -146,5 +146,7 @@
    "updateTime": "dd:eq(1) span.ml@text##^更新时间：",
    "bookUrl": "dt a@href"
   }
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

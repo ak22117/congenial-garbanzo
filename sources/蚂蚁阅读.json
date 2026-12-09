@@ -196,5 +196,6 @@
    }
   ]
  },
- "lib": "fn mayiCover(u) {\n  let id = match(str(u), 'book/(\\d+)\\.html', 1)\n  if (str(id) == '') { return '' }\n  let pre = match(str(id), '(\\d+)\\d{3}', 1)\n  if (str(pre) == '') { return '' }\n  return 'http://www.mayitxt.info/files/article/image/' + str(pre) + '/' + str(id) + '/' + str(id) + 's.jpg'\n}"
+ "lib": "fn mayiCover(u) {\n  let id = match(str(u), 'book/(\\d+)\\.html', 1)\n  if (str(id) == '') { return '' }\n  let pre = match(str(id), '(\\d+)\\d{3}', 1)\n  if (str(pre) == '') { return '' }\n  return 'http://www.mayitxt.info/files/article/image/' + str(pre) + '/' + str(id) + '/' + str(id) + 's.jpg'\n}",
+ "enabledExplore": true
 }

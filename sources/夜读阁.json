@@ -1,0 +1,561 @@
+{
+ "sourceFormat": "native",
+ "version": 1,
+ "name": "夜读阁",
+ "url": "https://www.yeduge.com",
+ "group": "渡",
+ "type": "text",
+ "comment": "夜读阁原生版。全声明式选择器。站点在 Cloudflare 后，需代理。",
+ "headers": {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+ },
+ "search": {
+  "url": "https://www.yeduge.com/search/?q={{urlencode(key)}}&page={{page}}",
+  "list": "div.novel-item",
+  "fields": {
+   "name": "a.title@text",
+   "bookUrl": "a.title@href",
+   "author": "span.author@text",
+   "intro": "p.desc@text",
+   "coverUrl": "a.cover img@data-src"
+  }
+ },
+ "detail": {
+  "fields": {
+   "name": "div.info h1@text",
+   "author": "div.info p.0@text##作者[:：]\\s*##",
+   "kind": "div.info p.2 a.0@text",
+   "intro": "div.desc@text",
+   "coverUrl": "div.cover img@src",
+   "lastChapter": "div.chapter-list a.-1 h4@text"
+  }
+ },
+ "toc": {
+  "list": "section#chapters div.chapter-list a",
+  "fields": {
+   "title": "h4@text",
+   "url": "href"
+  }
+ },
+ "content": {
+  "text": "div.content p@text"
+ },
+ "explore": {
+  "menus": [
+   {
+    "title": "榜单"
+   },
+   {
+    "title": "热门",
+    "url": "https://www.yeduge.com/rank/hot/{{page}}.html"
+   },
+   {
+    "title": "最新",
+    "url": "https://www.yeduge.com/rank/new/{{page}}.html"
+   },
+   {
+    "title": "完本",
+    "url": "https://www.yeduge.com/rank/complete/{{page}}.html"
+   },
+   {
+    "title": "免费",
+    "url": "https://www.yeduge.com/rank/free/{{page}}.html"
+   },
+   {
+    "title": "分类"
+   },
+   {
+    "title": "历史",
+    "url": "https://www.yeduge.com/cat/7/{{page}}.html"
+   },
+   {
+    "title": "穿越",
+    "url": "https://www.yeduge.com/cat/14/{{page}}.html"
+   },
+   {
+    "title": "同人",
+    "url": "https://www.yeduge.com/cat/21/{{page}}.html"
+   },
+   {
+    "title": "武侠",
+    "url": "https://www.yeduge.com/cat/28/{{page}}.html"
+   },
+   {
+    "title": "校园",
+    "url": "https://www.yeduge.com/cat/35/{{page}}.html"
+   },
+   {
+    "title": "都市",
+    "url": "https://www.yeduge.com/cat/42/{{page}}.html"
+   },
+   {
+    "title": "乱伦",
+    "url": "https://www.yeduge.com/cat/49/{{page}}.html"
+   },
+   {
+    "title": "科幻",
+    "url": "https://www.yeduge.com/cat/56/{{page}}.html"
+   },
+   {
+    "title": "奇幻",
+    "url": "https://www.yeduge.com/cat/63/{{page}}.html"
+   },
+   {
+    "title": "玄幻",
+    "url": "https://www.yeduge.com/cat/70/{{page}}.html"
+   },
+   {
+    "title": "系统",
+    "url": "https://www.yeduge.com/cat/77/{{page}}.html"
+   },
+   {
+    "title": "乡村",
+    "url": "https://www.yeduge.com/cat/84/{{page}}.html"
+   },
+   {
+    "title": "异能",
+    "url": "https://www.yeduge.com/cat/91/{{page}}.html"
+   },
+   {
+    "title": "明星",
+    "url": "https://www.yeduge.com/cat/98/{{page}}.html"
+   },
+   {
+    "title": "贤者",
+    "url": "https://www.yeduge.com/cat/105/{{page}}.html"
+   },
+   {
+    "title": "贤者小说",
+    "url": "https://www.yeduge.com/cat/112/{{page}}.html"
+   },
+   {
+    "title": "东方玄幻",
+    "url": "https://www.yeduge.com/cat/119/{{page}}.html"
+   },
+   {
+    "title": "架空历史",
+    "url": "https://www.yeduge.com/cat/126/{{page}}.html"
+   },
+   {
+    "title": "重生",
+    "url": "https://www.yeduge.com/cat/133/{{page}}.html"
+   },
+   {
+    "title": "娱乐明星",
+    "url": "https://www.yeduge.com/cat/140/{{page}}.html"
+   },
+   {
+    "title": "标签"
+   },
+   {
+    "title": "调教",
+    "url": "https://www.yeduge.com/tag/28/{{page}}.html"
+   },
+   {
+    "title": "剧情",
+    "url": "https://www.yeduge.com/tag/56/{{page}}.html"
+   },
+   {
+    "title": "制服",
+    "url": "https://www.yeduge.com/tag/140/{{page}}.html"
+   },
+   {
+    "title": "反差",
+    "url": "https://www.yeduge.com/tag/63/{{page}}.html"
+   },
+   {
+    "title": "榨精",
+    "url": "https://www.yeduge.com/tag/70/{{page}}.html"
+   },
+   {
+    "title": "丝袜",
+    "url": "https://www.yeduge.com/tag/133/{{page}}.html"
+   },
+   {
+    "title": "人妻",
+    "url": "https://www.yeduge.com/tag/126/{{page}}.html"
+   },
+   {
+    "title": "熟女",
+    "url": "https://www.yeduge.com/tag/119/{{page}}.html"
+   },
+   {
+    "title": "适合女生",
+    "url": "https://www.yeduge.com/tag/21/{{page}}.html"
+   },
+   {
+    "title": "NTR",
+    "url": "https://www.yeduge.com/tag/105/{{page}}.html"
+   },
+   {
+    "title": "凌辱",
+    "url": "https://www.yeduge.com/tag/161/{{page}}.html"
+   },
+   {
+    "title": "性奴",
+    "url": "https://www.yeduge.com/tag/77/{{page}}.html"
+   },
+   {
+    "title": "痴女",
+    "url": "https://www.yeduge.com/tag/168/{{page}}.html"
+   },
+   {
+    "title": "后宫",
+    "url": "https://www.yeduge.com/tag/91/{{page}}.html"
+   },
+   {
+    "title": "淫堕",
+    "url": "https://www.yeduge.com/tag/84/{{page}}.html"
+   },
+   {
+    "title": "肉便器",
+    "url": "https://www.yeduge.com/tag/175/{{page}}.html"
+   },
+   {
+    "title": "爽文",
+    "url": "https://www.yeduge.com/tag/343/{{page}}.html"
+   },
+   {
+    "title": "纯爱",
+    "url": "https://www.yeduge.com/tag/154/{{page}}.html"
+   },
+   {
+    "title": "1v1",
+    "url": "https://www.yeduge.com/tag/280/{{page}}.html"
+   },
+   {
+    "title": "母子",
+    "url": "https://www.yeduge.com/tag/112/{{page}}.html"
+   },
+   {
+    "title": "NP",
+    "url": "https://www.yeduge.com/tag/7/{{page}}.html"
+   },
+   {
+    "title": "猎艳",
+    "url": "https://www.yeduge.com/tag/441/{{page}}.html"
+   },
+   {
+    "title": "群交",
+    "url": "https://www.yeduge.com/tag/182/{{page}}.html"
+   },
+   {
+    "title": "露出",
+    "url": "https://www.yeduge.com/tag/259/{{page}}.html"
+   },
+   {
+    "title": "强奸",
+    "url": "https://www.yeduge.com/tag/252/{{page}}.html"
+   },
+   {
+    "title": "SM",
+    "url": "https://www.yeduge.com/tag/364/{{page}}.html"
+   },
+   {
+    "title": "道具",
+    "url": "https://www.yeduge.com/tag/189/{{page}}.html"
+   },
+   {
+    "title": "骨科",
+    "url": "https://www.yeduge.com/tag/434/{{page}}.html"
+   },
+   {
+    "title": "女性视角",
+    "url": "https://www.yeduge.com/tag/336/{{page}}.html"
+   },
+   {
+    "title": "异世界",
+    "url": "https://www.yeduge.com/tag/476/{{page}}.html"
+   },
+   {
+    "title": "绿母",
+    "url": "https://www.yeduge.com/tag/385/{{page}}.html"
+   },
+   {
+    "title": "催眠",
+    "url": "https://www.yeduge.com/tag/462/{{page}}.html"
+   },
+   {
+    "title": "绿奴",
+    "url": "https://www.yeduge.com/tag/203/{{page}}.html"
+   },
+   {
+    "title": "小马拉大车",
+    "url": "https://www.yeduge.com/tag/245/{{page}}.html"
+   },
+   {
+    "title": "甜文",
+    "url": "https://www.yeduge.com/tag/427/{{page}}.html"
+   },
+   {
+    "title": "百合",
+    "url": "https://www.yeduge.com/tag/294/{{page}}.html"
+   },
+   {
+    "title": "手枪文",
+    "url": "https://www.yeduge.com/tag/406/{{page}}.html"
+   },
+   {
+    "title": "NTL",
+    "url": "https://www.yeduge.com/tag/532/{{page}}.html"
+   },
+   {
+    "title": "母女花",
+    "url": "https://www.yeduge.com/tag/315/{{page}}.html"
+   },
+   {
+    "title": "目前犯",
+    "url": "https://www.yeduge.com/tag/469/{{page}}.html"
+   },
+   {
+    "title": "出轨",
+    "url": "https://www.yeduge.com/tag/357/{{page}}.html"
+   },
+   {
+    "title": "异种族",
+    "url": "https://www.yeduge.com/tag/217/{{page}}.html"
+   },
+   {
+    "title": "重口",
+    "url": "https://www.yeduge.com/tag/511/{{page}}.html"
+   },
+   {
+    "title": "萝莉",
+    "url": "https://www.yeduge.com/tag/231/{{page}}.html"
+   },
+   {
+    "title": "校花",
+    "url": "https://www.yeduge.com/tag/196/{{page}}.html"
+   },
+   {
+    "title": "足交",
+    "url": "https://www.yeduge.com/tag/392/{{page}}.html"
+   },
+   {
+    "title": "Futa",
+    "url": "https://www.yeduge.com/tag/525/{{page}}.html"
+   },
+   {
+    "title": "性转",
+    "url": "https://www.yeduge.com/tag/147/{{page}}.html"
+   },
+   {
+    "title": "暗黑",
+    "url": "https://www.yeduge.com/tag/301/{{page}}.html"
+   },
+   {
+    "title": "淫妻",
+    "url": "https://www.yeduge.com/tag/378/{{page}}.html"
+   },
+   {
+    "title": "微重口",
+    "url": "https://www.yeduge.com/tag/238/{{page}}.html"
+   },
+   {
+    "title": "异国",
+    "url": "https://www.yeduge.com/tag/609/{{page}}.html"
+   },
+   {
+    "title": "捆绑",
+    "url": "https://www.yeduge.com/tag/273/{{page}}.html"
+   },
+   {
+    "title": "父女",
+    "url": "https://www.yeduge.com/tag/553/{{page}}.html"
+   },
+   {
+    "title": "虐心",
+    "url": "https://www.yeduge.com/tag/287/{{page}}.html"
+   },
+   {
+    "title": "破处",
+    "url": "https://www.yeduge.com/tag/455/{{page}}.html"
+   },
+   {
+    "title": "恋足",
+    "url": "https://www.yeduge.com/tag/588/{{page}}.html"
+   },
+   {
+    "title": "无绿",
+    "url": "https://www.yeduge.com/tag/518/{{page}}.html"
+   },
+   {
+    "title": "姐妹花",
+    "url": "https://www.yeduge.com/tag/210/{{page}}.html"
+   },
+   {
+    "title": "经典",
+    "url": "https://www.yeduge.com/tag/581/{{page}}.html"
+   },
+   {
+    "title": "下克上",
+    "url": "https://www.yeduge.com/tag/224/{{page}}.html"
+   },
+   {
+    "title": "灵异",
+    "url": "https://www.yeduge.com/tag/98/{{page}}.html"
+   },
+   {
+    "title": "媚黑",
+    "url": "https://www.yeduge.com/tag/322/{{page}}.html"
+   },
+   {
+    "title": "粗口",
+    "url": "https://www.yeduge.com/tag/637/{{page}}.html"
+   },
+   {
+    "title": "受孕",
+    "url": "https://www.yeduge.com/tag/665/{{page}}.html"
+   },
+   {
+    "title": "逆推",
+    "url": "https://www.yeduge.com/tag/504/{{page}}.html"
+   },
+   {
+    "title": "好文笔",
+    "url": "https://www.yeduge.com/tag/420/{{page}}.html"
+   },
+   {
+    "title": "浪漫",
+    "url": "https://www.yeduge.com/tag/630/{{page}}.html"
+   },
+   {
+    "title": "人兽",
+    "url": "https://www.yeduge.com/tag/371/{{page}}.html"
+   },
+   {
+    "title": "隐奸",
+    "url": "https://www.yeduge.com/tag/497/{{page}}.html"
+   },
+   {
+    "title": "药物",
+    "url": "https://www.yeduge.com/tag/266/{{page}}.html"
+   },
+   {
+    "title": "改造",
+    "url": "https://www.yeduge.com/tag/490/{{page}}.html"
+   },
+   {
+    "title": "官场",
+    "url": "https://www.yeduge.com/tag/42/{{page}}.html"
+   },
+   {
+    "title": "触手",
+    "url": "https://www.yeduge.com/tag/350/{{page}}.html"
+   },
+   {
+    "title": "全家桶",
+    "url": "https://www.yeduge.com/tag/399/{{page}}.html"
+   },
+   {
+    "title": "末世",
+    "url": "https://www.yeduge.com/tag/329/{{page}}.html"
+   },
+   {
+    "title": "微肉",
+    "url": "https://www.yeduge.com/tag/574/{{page}}.html"
+   },
+   {
+    "title": "伪娘",
+    "url": "https://www.yeduge.com/tag/560/{{page}}.html"
+   },
+   {
+    "title": "产奶",
+    "url": "https://www.yeduge.com/tag/623/{{page}}.html"
+   },
+   {
+    "title": "虐主",
+    "url": "https://www.yeduge.com/tag/700/{{page}}.html"
+   },
+   {
+    "title": "快穿",
+    "url": "https://www.yeduge.com/tag/49/{{page}}.html"
+   },
+   {
+    "title": "暴虐",
+    "url": "https://www.yeduge.com/tag/483/{{page}}.html"
+   },
+   {
+    "title": "HE",
+    "url": "https://www.yeduge.com/tag/546/{{page}}.html"
+   },
+   {
+    "title": "复仇",
+    "url": "https://www.yeduge.com/tag/308/{{page}}.html"
+   },
+   {
+    "title": "高H",
+    "url": "https://www.yeduge.com/tag/805/{{page}}.html"
+   },
+   {
+    "title": "交换伴侣",
+    "url": "https://www.yeduge.com/tag/539/{{page}}.html"
+   },
+   {
+    "title": "公媳",
+    "url": "https://www.yeduge.com/tag/658/{{page}}.html"
+   },
+   {
+    "title": "种马",
+    "url": "https://www.yeduge.com/tag/672/{{page}}.html"
+   },
+   {
+    "title": "监禁",
+    "url": "https://www.yeduge.com/tag/35/{{page}}.html"
+   },
+   {
+    "title": "耽美",
+    "url": "https://www.yeduge.com/tag/602/{{page}}.html"
+   },
+   {
+    "title": "AI辅助",
+    "url": "https://www.yeduge.com/tag/679/{{page}}.html"
+   },
+   {
+    "title": "白虎",
+    "url": "https://www.yeduge.com/tag/616/{{page}}.html"
+   },
+   {
+    "title": "病娇",
+    "url": "https://www.yeduge.com/tag/14/{{page}}.html"
+   },
+   {
+    "title": "SC",
+    "url": "https://www.yeduge.com/tag/567/{{page}}.html"
+   },
+   {
+    "title": "有父",
+    "url": "https://www.yeduge.com/tag/644/{{page}}.html"
+   },
+   {
+    "title": "巨乳",
+    "url": "https://www.yeduge.com/tag/910/{{page}}.html"
+   },
+   {
+    "title": "搞笑",
+    "url": "https://www.yeduge.com/tag/448/{{page}}.html"
+   },
+   {
+    "title": "逆NTR",
+    "url": "https://www.yeduge.com/tag/413/{{page}}.html"
+   },
+   {
+    "title": "口交",
+    "url": "https://www.yeduge.com/tag/1190/{{page}}.html"
+   },
+   {
+    "title": "丰满肉体",
+    "url": "https://www.yeduge.com/tag/1078/{{page}}.html"
+   }
+  ],
+  "list": "div.novel-list a",
+  "fields": {
+   "name": "h4@text",
+   "bookUrl": "href",
+   "author": "span@text",
+   "coverUrl": "img@data-src"
+  }
+ },
+ "enabled": true,
+ "enabledExplore": true
+}

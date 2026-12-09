@@ -191,5 +191,7 @@
  },
  "content": {
   "text": "#htmlContent@html"
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

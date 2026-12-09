@@ -691,5 +691,7 @@
    "default": "4aa27c7cf2d9aca3359656ea186488cb"
   }
  ],
- "lib": "fn bidOf(v, cu, bu) { return default(v, match(str(cu), 'bookId=(\\\\d+)', 1), match(str(bu), 'bookid=(\\\\d+)', 1)) }"
+ "lib": "fn bidOf(v, cu, bu) { return default(v, match(str(cu), 'bookId=(\\\\d+)', 1), match(str(bu), 'bookid=(\\\\d+)', 1)) }",
+ "enabled": true,
+ "enabledExplore": true
 }

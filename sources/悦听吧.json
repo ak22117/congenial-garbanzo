@@ -112,5 +112,7 @@
   "url": "= 'http://www.yuetingba.cn/api/app/docs-listen/' + str(match(chapter.url, '[Tt]ing/([a-f0-9-]+)', 1)) + '/audio-url'",
   "fail": "= len(str(body)) < 20 ? '悦听吧：音频接口未返回地址' : ''",
   "audio": "= trim(first(lines(str(body))))"
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }
