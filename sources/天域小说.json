@@ -12,11 +12,11 @@
   "list": "div.hot_sale",
   "fields": {
    "name": "= trim(sel('p.title@text'))",
-   "author": "= trim(replaceText(first(selAll('p.author@text')), '作者：', ''))",
+   "author": "= trim(replaceText(str(split(trim(sel('p.author@text')), '最近更新')[0]), '作者：', ''))",
    "intro": "= trim(replaceText(sel('p.review@text'), '简介：', ''))",
-   "bookUrl": "= sdAbs(first(selAll('a@href')), source.url)",
-   "coverUrl": "= sdCover(first(selAll('a@href')), source.url)",
-   "lastChapter": "= trim(first(selAll('p.author a@text')))"
+   "bookUrl": "= sdAbs(sel('a@href'), source.url)",
+   "coverUrl": "= sdCover(sel('a@href'), source.url)",
+   "lastChapter": "= trim(sel('p.author a@text'))"
   },
   "fail": "= page == 1 && key != '' && len(selAll('div.hot_sale')) == 0 ? '没搜到这本书。本站只支持书名检索，请换完整书名再试。' : ''"
  },
