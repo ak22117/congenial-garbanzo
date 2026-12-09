@@ -252,5 +252,7 @@
   "requests": 40
  },
  "group": "渡·漫画",
- "comment": "MangaDex 官方 API，漫画源。语言 vars 只影响「章节」和「书名优先」，搜索不带服务端语言过滤。已知限制：搜索/发现不带 availableTranslatedLanguage（实测带 filter 会 0 条，因多数作品无中文译本），改为逐本查 feed 确认有可读章节，故每页 20 本要 20 次请求，已设 scriptLimits.requests=40。中文书名来自 attributes.altTitles（title 里通常只有原文/罗马字）。验收范围：回放（真实接口：搜索「史莱姆」4 本全带中文名，validate 无错）。真机未验。维护日期：2026-11-10。"
+ "comment": "MangaDex 官方 API，漫画源。语言 vars 只影响「章节」和「书名优先」，搜索不带服务端语言过滤。已知限制：搜索/发现不带 availableTranslatedLanguage（实测带 filter 会 0 条，因多数作品无中文译本），改为逐本查 feed 确认有可读章节，故每页 20 本要 20 次请求，已设 scriptLimits.requests=40。中文书名来自 attributes.altTitles（title 里通常只有原文/罗马字）。验收范围：回放（真实接口：搜索「史莱姆」4 本全带中文名，validate 无错）。真机未验。维护日期：2026-11-10。",
+ "enabled": true,
+ "enabledExplore": true
 }

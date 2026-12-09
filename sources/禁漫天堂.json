@@ -326,5 +326,6 @@
    "processPlainImages": false
   }
  },
- "enabled": true
+ "enabled": true,
+ "enabledExplore": true
 }

@@ -289,5 +289,7 @@
  "content": {
   "url": "= ''",
   "audio": "= chapter.url"
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

@@ -72,11 +72,11 @@
  "explore": {
   "menus": [
    {
-    "title": "🍅 番茄官方书城 · 官方接口直连",
+    "title": "番茄官方书城 · 官方接口直连",
     "when": "= true"
    },
    {
-    "title": "🖼 漫画书城",
+    "title": "漫画书城",
     "when": "= true"
    }
   ],
@@ -205,5 +205,7 @@
   }
  },
  "bookSourceUrl": "https://fanqienovel.com/native-comic",
- "bookSourceName": "番茄漫画"
+ "bookSourceName": "番茄漫画",
+ "enabled": true,
+ "enabledExplore": true
 }

@@ -126,5 +126,7 @@
    "lastChapter": "$.data.list[0].title",
    "status": "= $.data.total ? '共' + str($.data.total) + '章' : ''"
   }
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }
