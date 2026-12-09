@@ -172,16 +172,9 @@
   "batch": 4
  },
  "content": {
-  "text": "#showReading p@text",
-  "replace": [
-   {
-    "pattern": "^\\s*$",
-    "with": "",
-    "flags": "gm"
-   }
-  ]
+  "script": "shgContent"
  },
- "js": "function catUrl(c, st, so, wd, up, pg) {\n  var u = '/book/bookclass.html?c=' + c + '&page=' + pg;\n  if (st === '连载') u += '&bookStatus=0';\n  else if (st === '完结') u += '&bookStatus=1';\n  if (wd === '30万以下') u += '&wordCountMax=300000';\n  else if (wd === '30-50万') u += '&wordCountMin=300000&wordCountMax=500000';\n  else if (wd === '50-100万') u += '&wordCountMin=500000&wordCountMax=1000000';\n  else if (wd === '100万以上') u += '&wordCountMin=1000000&wordCountMax=999999999';\n  if (up === '三日内') u += '&updatePeriod=3';\n  else if (up === '七日内') u += '&updatePeriod=7';\n  else if (up === '半月内') u += '&updatePeriod=15';\n  else if (up === '一月内') u += '&updatePeriod=30';\n  if (so === '人气') u += '&sort=visit_count';\n  else if (so === '字数') u += '&sort=word_count';\n  else if (so === '更新') u += '&sort=last_index_update_time';\n  return 'https://book.washai.net' + u;\n}",
+ "js": "function catUrl(c, st, so, wd, up, pg) {\n  var u = '/book/bookclass.html?c=' + c + '&page=' + pg;\n  if (st === '连载') u += '&bookStatus=0';\n  else if (st === '完结') u += '&bookStatus=1';\n  if (wd === '30万以下') u += '&wordCountMax=300000';\n  else if (wd === '30-50万') u += '&wordCountMin=300000&wordCountMax=500000';\n  else if (wd === '50-100万') u += '&wordCountMin=500000&wordCountMax=1000000';\n  else if (wd === '100万以上') u += '&wordCountMin=1000000&wordCountMax=999999999';\n  if (up === '三日内') u += '&updatePeriod=3';\n  else if (up === '七日内') u += '&updatePeriod=7';\n  else if (up === '半月内') u += '&updatePeriod=15';\n  else if (up === '一月内') u += '&updatePeriod=30';\n  if (so === '人气') u += '&sort=visit_count';\n  else if (so === '字数') u += '&sort=word_count';\n  else if (so === '更新') u += '&sort=last_index_update_time';\n  return 'https://book.washai.net' + u;\n}\nfunction shgContent(ctx) {\n  /* 正文改由接口返回：GET /book/queryReadPage?bookId=&bookIndexId=&contentFormat=html\n     需要头 X-Browser-Token（值在 cookie novel_browser_token，缺失或失效时返回 403 + X-Browser-Renew:1，\n     POST /browser/renew 换新 token 后重试）。2026-12-04 站点改版后 #showReading 在 HTML 里是空的。 */\n  var url = String((ctx && (ctx.url || (ctx.chapter && ctx.chapter.url))) || '');\n  var m = url.match(/\\/book\\/(\\d+)\\/(\\d+)\\.html/);\n  if (!m) throw new Error('书海阁：无法识别章节地址 ' + url);\n  var api = 'https://book.washai.net/book/queryReadPage?bookId=' + m[1] + '&bookIndexId=' + m[2] + '&contentFormat=html';\n  function readTok() {\n    var t = '';\n    try { t = String(cookie.get('https://book.washai.net', 'novel_browser_token') || ''); } catch (e) {}\n    if (!t) { try { t = String(cache.get('shg_tok') || ''); } catch (e2) {} }\n    return t;\n  }\n  function saveTokFromSetCookie(h) {\n    var sc = (h && (h['set-cookie'] || h['Set-Cookie'])) || '';\n    if (Object.prototype.toString.call(sc) === '[object Array]') sc = sc.join('\\n');\n    var mm = String(sc).match(/novel_browser_token=([^;,\\s]+)/);\n    if (mm && mm[1]) { try { cache.set('shg_tok', mm[1], 3600); } catch (e) {} }\n    return mm ? mm[1] : '';\n  }\n  function fetchPage(tok) {\n    var r = http.get(api, { headers: {\n      'X-Browser-Token': tok || '',\n      'X-Requested-With': 'XMLHttpRequest',\n      'Accept': 'application/json, text/javascript, */*; q=0.01',\n      'Referer': url\n    }, timeout: 20000 });\n    return r;\n  }\n  function renew() {\n    var r = http.post('https://book.washai.net/browser/renew', '', { headers: {\n      'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json, text/javascript, */*; q=0.01', 'Referer': url\n    }, timeout: 15000 });\n    var t = saveTokFromSetCookie(r && r.headers);\n    if (!t) { try { t = String(cookie.get('https://book.washai.net', 'novel_browser_token') || ''); } catch (e) {} }\n    return t;\n  }\n  var r = fetchPage(readTok());\n  for (var i = 0; i < 2 && (!r || r.status === 403); i++) {\n    var t2 = renew();\n    r = fetchPage(t2);\n  }\n  if (!r || !r.ok) throw new Error('书海阁：正文接口请求失败' + (r ? '（HTTP ' + r.status + '）' : ''));\n  var j = null;\n  try { j = JSON.parse(String(r.body || '')); } catch (e) { throw new Error('书海阁：正文接口返回非 JSON'); }\n  if (!j || Number(j.code) !== 200 || !j.data) throw new Error('书海阁：正文接口 code ' + (j && j.code) + ' ' + String(j && j.msg || '').slice(0, 30));\n  if (j.data.needBuy) throw new Error('书海阁：该章为 VIP 章节，需要订阅');\n  var html = String(j.data.contentHtml || '');\n  if (!html) throw new Error('书海阁：该章暂无内容');\n  var text = html\n    .replace(/<br\\s*\\/?>/gi, '\\n')\n    .replace(/<\\/p>/gi, '\\n')\n    .replace(/<[^>]+>/g, '')\n    .replace(/&nbsp;/g, ' ')\n    .replace(/&amp;/g, '&')\n    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>')\n    .replace(/&quot;/g, '\"')\n    .replace(/&#39;/g, \"'\");\n  return { text: text };\n}\n",
  "vars": [
   {
    "key": "status",
@@ -233,6 +226,8 @@
    "filter": true
   }
  ],
- "comment": "已知限制：搜索只给前 8 本，无翻页；排行不支持状态/字数筛选（站点只有榜单类型），在排行切换顶部筛选会由宿主重载回分类，属宿主行为。验收范围：回放（引擎端到端，分类/排行/字段全对）；真机未验。维护日期：2026-11-08。",
- "group": "渡"
+ "comment": "2026-12-04 修复正文：站点改版后章节页 #showReading 变为空壳，正文改由接口 GET /book/queryReadPage?bookId=&bookIndexId=&contentFormat=html 返回（data.contentHtml 为 <p> 段落）。接口要求请求头 X-Browser-Token（值在 cookie novel_browser_token），缺失/失效时返回 403 + X-Browser-Renew:1，需 POST /browser/renew 换新 token 后重试（脚本已内置，最多两轮）。VIP 章节 needBuy=true，会明确提示需要订阅。验收范围：回放（搜索/详情/目录）+ 同环境接口实测（3 个免费章正文 3000+ 字）；真机未验。已知限制：搜索只给前 8 本，无翻页；排行不支持状态/字数筛选，在排行切换筛选会由宿主重载回分类，属宿主行为。",
+ "group": "渡",
+ "enabled": true,
+ "enabledExplore": true
 }
