@@ -114,7 +114,7 @@
   }
  },
  "toc": {
-  "list": ".dirlist!0 li",
+  "list": ".dirlist:eq(1) li",
   "fields": {
    "title": "a@text",
    "url": "a@href"
@@ -130,5 +130,7 @@
     "flags": "g"
    }
   ]
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

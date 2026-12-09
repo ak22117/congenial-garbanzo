@@ -6,7 +6,7 @@
  "group": "渡",
  "type": "text",
  "enabled": true,
- "comment": "原生（2026-10-16 转写并实测）。⚠️ 源地址用 http://www.xbotaodz.info —— 原兼容源写的 http://www.booksky.cc 现在会 302 跳到这个域，而引擎不保证跟随 302（妙笔阁那次就因此详情页空白），故直接写最终域；booksky.cc 若恢复直连可改回。正文在 #chaptercontent，用 <br> 分段、没有 <p>（原兼容源的 @textNodes 改成 @html 保换行），正文单页无分页。页面里的两处 #center_tip（\"最新网址：www.xbotaodz.info\"）已用 ## 规则整块删除，另保留原源的文字净化。封面在 xbotaodz.info 自己域名上，实测 200 image/jpeg 无防盗链。站点无发现页（原源 enabledExplore=false），故本源只有搜索。",
+ "comment": "快眼看书（www.xbotaodz.info，HTTP）。源地址写最终域——原 booksky.cc 现 302 到此，引擎不保证跟跨域 302。站点无发现页（原源 enabledExplore=false），本源只有搜索。正文在 #chaptercontent、用 <br> 分段无 <p>，故取 @html 保换行，单页无分页。页内两处 #center_tip 广告已用 ## 整块删除。封面在本域、无防盗链。",
  "headers": {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36"
  },
@@ -55,5 +55,6 @@
     "flags": "g"
    }
   ]
- }
+ },
+ "enabledExplore": false
 }

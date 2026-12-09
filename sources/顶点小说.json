@@ -10,7 +10,7 @@
   "User-Agent": "Mozilla/5.0 (Linux; Android 10; wv) AppleWebKit/537.36 Chrome/78.0.3904.108 Mobile Safari/537.36",
   "Referer": "http://www.23uswx.la/"
  },
- "lib": "// 顶点小说 · 原生\nfn yxStatus(st, lc, ut) {\n  let s = trim(str(st))\n  if (test(s, '完本|完结')) { return '已完结' }\n  if (test(str(lc), '大结局|全书完|终章|完结')) { return '已完结' }\n  let y = int(substring(trim(str(ut)), 0, 4), 0)\n  let cy = int(substring(formatDate(now(), 'yyyy'), 0, 4), 0)\n  if (y > 2000 && cy - y >= 2) { return '已完结' }\n  if (test(s, '连载')) { return '连载中' }\n  return s\n}\nfn yxCover(h) {\n  let m = match(str(h), '([0-9]+)_([0-9]+)', 2)\n  if (m == null) { return '' }\n  let id = str(m)\n  return '/files/article/image/' + str(floor(int(id, 0) / 1000)) + '/' + id + '/' + id + 's.jpg'\n}\n// 站点把换行存成两个字符（反斜杠+n），用 split/join 全局还原为真换行\nfn yxFixLines(t) {\n  let bs = fromCharCode(92)\n  let nl = fromCharCode(10)\n  t = join(split(t, bs + 'r' + bs + 'n'), nl)\n  t = join(split(t, bs + 'n'), nl)\n  t = join(split(t, bs + 'r'), '')\n  t = join(split(t, fromCharCode(13)), '')\n  return t\n}\nfn yxClean(h) { return trim(yxFixLines(htmlDecode(replace(str(h), '<[^>]*>', '', 'g')))) }\n// 正文：先删 center_tip 广告块（用索引定位，避免正则转义），再解码与还原换行\nfn yxBody(h) {\n  let s = str(h)\n  let a = indexOf(s, '<div id=\"center_tip\">')\n  if (a >= 0) {\n    let b = indexOf(s, '</div>', a)\n    if (b > a) { s = substring(s, 0, a) + substring(s, b + 6, len(s)) }\n  }\n  return yxFixLines(htmlDecode(s))\n}",
+ "lib": "// 顶点小说 · 原生\nfn yxStatus(st, lc, ut) {\n  let s = trim(str(st))\n  if (test(s, '完本|完结')) { return '已完结' }\n  if (test(str(lc), '大结局|全书完|终章|完结')) { return '已完结' }\n  let y = int(substring(trim(str(ut)), 0, 4), 0)\n  let cy = int(substring(formatDate(now(), 'yyyy'), 0, 4), 0)\n  if (y > 2000 && cy - y >= 2) { return '已完结' }\n  if (test(s, '连载')) { return '连载中' }\n  return s\n}\nfn yxCover(h) {\n  let m = match(str(h), '([0-9]+)_([0-9]+)', 2)\n  if (str(m) == '') { return '' }\n  let id = str(m)\n  return '/files/article/image/' + str(floor(int(id, 0) / 1000)) + '/' + id + '/' + id + 's.jpg'\n}\n// 站点把换行存成两个字符（反斜杠+n），用 split/join 全局还原为真换行\nfn yxFixLines(t) {\n  let bs = fromCharCode(92)\n  let nl = fromCharCode(10)\n  t = join(split(t, bs + 'r' + bs + 'n'), nl)\n  t = join(split(t, bs + 'n'), nl)\n  t = join(split(t, bs + 'r'), '')\n  t = join(split(t, fromCharCode(13)), '')\n  return t\n}\nfn yxClean(h) { return trim(yxFixLines(htmlDecode(replace(str(h), '<[^>]*>', '', 'g')))) }\n// 正文：先删 center_tip 广告块（用索引定位，避免正则转义），再解码与还原换行\nfn yxBody(h) {\n  let s = str(h)\n  let a = indexOf(s, '<div id=\"center_tip\">')\n  if (a >= 0) {\n    let b = indexOf(s, '</div>', a)\n    if (b > a) { s = substring(s, 0, a) + substring(s, b + 6, len(s)) }\n  }\n  return yxFixLines(htmlDecode(s))\n}",
  "search": {
   "url": "= '/modules/article/search.php?q=' + urlencode(key)",
   "list": ".grid tr:gt(0)",
@@ -97,5 +97,7 @@
    "raw": "#content@html"
   },
   "text": "= yxBody(raw)"
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

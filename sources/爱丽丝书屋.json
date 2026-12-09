@@ -1,0 +1,288 @@
+{
+ "sourceFormat": "native",
+ "version": 1,
+ "name": "爱丽丝书屋",
+ "url": "https://xn--vcsx64d.alicesw2.buzz",
+ "group": "渡",
+ "type": "text",
+ "rate": "1200",
+ "headers": {
+  "Accept": "application/json"
+ },
+ "comment": "爱丽丝书屋｜API 书源（原生格式 v2，2026-11-27）\n【直连】主域 www.alicesw.com 已被网络层拦截（TLS/HTTP 均被重置，直连不可用）；本源默认走备用域名 爱国.alicesw2.buzz（punycode: xn--vcsx64d.alicesw2.buzz），国内直连实测可用，无需代理。\n【发现】榜单 4×周期（筛选切 日/周/月/总）；分类 29×排序；标签 /tags?limit=200 动态生成、7 组分组（缓存 1 天，失败回落内置热门 20 个）\n【站点切换】书源设置里「站点」可切：默认 备用域名（直连）；www.alicesw.com（需代理）作备用。切换后新取的书用新域名，已入库旧书地址不变。\n【限流】站点限流严格（突发连发触发长惩罚窗，实测 429「请求过于频繁」），源内已配 1200ms 最小间隔；正文接口更严（6000ms）。封面不打限流、偶发 429 会显示占位图。\n【已知限制】未登录仅每本前 10 章可读；正文接口响应形状沿用 Legado 版已验证写法（本轮实测受限于该接口限流，真机请确认）；目录/最新章依赖 /books/{id}/chapters 一次性返回全量\n【验收范围】接口结构 2026-11-27 在备用域名上在线实测（搜索/详情/目录/榜单/分类/标签全过；正文未验）；离线回放全链路通过；真机验收待做\n【维护】2026-11-27 由 Legado 版转换并换直连域名",
+ "vars": [
+  {
+   "key": "site",
+   "label": "站点",
+   "options": [
+    "https://xn--vcsx64d.alicesw2.buzz",
+    "https://www.alicesw.com"
+   ],
+   "default": "https://xn--vcsx64d.alicesw2.buzz"
+  },
+  {
+   "key": "period",
+   "label": "榜单周期",
+   "options": [
+    "日榜",
+    "周榜",
+    "月榜",
+    "总榜"
+   ],
+   "default": "周榜",
+   "filter": true
+  },
+  {
+   "key": "sort",
+   "label": "分类排序",
+   "options": [
+    "最近更新",
+    "最多阅读",
+    "最多收藏"
+   ],
+   "default": "最近更新",
+   "filter": true
+  }
+ ],
+ "let": {
+  "api": "= vars.site + '/api/v1'",
+  "period_api": "= lookup({'日榜':'day','周榜':'week','月榜':'month','总榜':'total'}, vars.period, 'week')",
+  "sort_api": "= lookup({'最近更新':'updated_at','最多阅读':'view_count','最多收藏':'favorite_count'}, vars.sort, 'updated_at')"
+ },
+ "js": "function bookItems(resp) {\n  var d = (resp && typeof resp === 'object' && resp.data !== undefined) ? resp.data : resp;\n  var a = null;\n  if (Object.prototype.toString.call(d) === '[object Array]') { a = d; }\n  else if (d && typeof d === 'object') { a = d.items || d.books || d.list || null; }\n  var out = [];\n  if (!a) { return out; }\n  for (var i = 0; i < a.length; i++) {\n    var it = a[i];\n    if (!it) { continue; }\n    var b = (it.book && typeof it.book === 'object') ? it.book : it;\n    var id = b.id || it.book_id || 0;\n    var title = b.title || it.title || '';\n    if (!id || !title) { continue; }\n    var kind = '';\n    if (b.category && b.category.name) { kind = String(b.category.name); }\n    else if (b.category_name) { kind = String(b.category_name); }\n    else if (b.tags && b.tags.length) { kind = b.tags.join(','); }\n    out.push({\n      id: id,\n      name: String(title),\n      author: String(b.author_name || (b.author && b.author.pen_name) || it.author_name || ''),\n      kind: kind,\n      intro: String(b.synopsis || b.summary || ''),\n      coverUrl: b.cover_url || '',\n      wordCount: Number(b.word_count || 0),\n      isFinished: b.is_finished,\n      updatedAt: b.updated_at || b.last_chapter_at || ''\n    });\n  }\n  return out;\n}\n\nfunction wc(n) {\n  n = Number(n);\n  if (!(n > 0)) { return ''; }\n  if (n > 10000) { return (Math.round(n / 10000 * 10) / 10) + '万字'; }\n  return String(n) + '字';\n}\n\nfunction st(v) {\n  if (v === true) { return '完结'; }\n  if (v === false) { return '连载'; }\n  return '';\n}\n\nfunction tagMenus(ctx) {\n  var site = (ctx.vars && ctx.vars.site) ? ctx.vars.site : 'https://xn--vcsx64d.alicesw2.buzz';\n  var base = site + '/api/v1';\n  var FB = [['R-18', 20110], ['调教', 14909], ['剧情', 8095], ['中文', 7393], ['ntr', 6841], ['熟女', 5410], ['制服', 5112], ['人妻', 5043], ['纯爱', 4939], ['丝袜', 4936], ['凌辱', 4882], ['反差', 4279], ['榨精', 4209], ['百合', 3974], ['后宫', 3867], ['痴女', 3812], ['性奴', 3365], ['肉便器', 3283], ['爽文', 2567], ['催眠', 2220]];\n  var list = null;\n  try { list = cache.get('tags200'); } catch (e0) { list = null; }\n  if (!list || !list.length) {\n    list = [];\n    try {\n      var r = http.get(base + '/tags?limit=200');\n      if (r && r.ok) {\n        var j = r.json();\n        var dd = (j && j.data) ? j.data : [];\n        for (var i = 0; i < dd.length; i++) {\n          if (dd[i] && dd[i].name) { list.push([String(dd[i].name), Number(dd[i].usage_count || 0)]); }\n        }\n        list.sort(function (a, b) { return b[1] - a[1]; });\n      }\n    } catch (e1) { list = []; }\n    if (!list.length) { list = FB; }\n    try { cache.put('tags200', list, 86400); } catch (e2) {}\n  }\n  function grab(re, lim) {\n    var r = [];\n    for (var i = 0; i < list.length && r.length < lim; i++) { if (re.test(list[i][0])) { r.push(list[i]); } }\n    return r;\n  }\n  var G = [\n    ['热门', list.slice(0, 20)],\n    ['调教堕落', grab(/调教|堕落|性奴|肉便器|痴女|榨精|催眠|洗脑|恶堕|母猪|母狗|便器/, 20)],\n    ['乱伦母子', grab(/母|父|姐|妹|兄|弟|女儿|儿子|乱伦|近亲|家族/, 20)],\n    ['NTR绿帽', grab(/ntr|NTR|绿|寝取|出轨|偷情|背德/, 20)],\n    ['丝袜制服', grab(/丝袜|制服|黑丝|白丝|裤袜|高跟|ol|OL|蕾丝|旗袍/, 20)],\n    ['凌辱重口', grab(/凌辱|重口|羞辱|虐待|监禁|强|轮|兽交|排泄|失禁/, 20)],\n    ['纯爱百合', grab(/纯爱|百合|甜|治愈|恋爱|温柔|青梅/, 20)]\n  ];\n  var lines = [];\n  for (var g = 0; g < G.length; g++) {\n    var items = G[g][1];\n    if (!items || !items.length) { continue; }\n    lines.push(G[g][0]);\n    for (var k = 0; k < items.length; k++) {\n      lines.push(items[k][0] + '::' + base + '/search/books?q=&page={{page}}&page_size=20&tag=' + encodeURIComponent(items[k][0]));\n    }\n  }\n  if (!lines.length) {\n    lines.push('标签');\n    lines.push('热门::' + base + '/search/books?q=&page={{page}}&page_size=20');\n  }\n  return lines.join('\\n');\n}\n",
+ "search": {
+  "url": "{{api}}/search/books?q={{urlencode(key)}}&page={{page}}&page_size=20",
+  "fail": "= data && data.error ? data.error : ''",
+  "list": "= bookItems(data)",
+  "fields": {
+   "name": "$.name",
+   "author": "$.author",
+   "kind": "$.kind",
+   "coverUrl": "= $.coverUrl ? absUrl($.coverUrl, api) : ''",
+   "intro": "$.intro",
+   "wordCount": "= wc($.wordCount)",
+   "status": "= st($.isFinished)",
+   "updateTime": "= $.updatedAt ? formatDate($.updatedAt) : ''",
+   "bookUrl": "{{api}}/books/{{$.id}}"
+  }
+ },
+ "explore": {
+  "menus": [
+   {
+    "title": "榜单"
+   },
+   {
+    "title": "热度榜",
+    "url": "= api + '/operations/blocks/18/books?page=' + str(page) + '&page_size=20&period=' + period_api"
+   },
+   {
+    "title": "新书榜",
+    "url": "= api + '/operations/blocks/19/books?page=' + str(page) + '&page_size=20&period=' + period_api"
+   },
+   {
+    "title": "飙升榜",
+    "url": "= api + '/operations/blocks/20/books?page=' + str(page) + '&page_size=20&period=' + period_api"
+   },
+   {
+    "title": "收藏榜",
+    "url": "= api + '/operations/blocks/21/books?page=' + str(page) + '&page_size=20&period=' + period_api"
+   },
+   {
+    "title": "分类"
+   },
+   {
+    "title": "校园",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=17&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "玄幻",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=18&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "乡村",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=19&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "都市",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=20&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "乱伦",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=21&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "武侠",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=22&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "系统",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=23&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "穿越",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=24&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "科幻",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=25&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "明星",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=26&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "同人",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=27&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "奇幻",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=28&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "百合",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=7&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "重口",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=4&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "反差",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=5&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "纯爱",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=3&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "萝莉",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=8&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "正太",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=9&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "伪娘",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=10&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "凌辱",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=6&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "媚黑",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=11&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "NTR",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=12&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "熟女",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=13&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "言情",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=16&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "调教",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=15&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "耽美",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=30&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "堕落",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=2&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "经典",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=29&sort_by=' + sort_api + '&sort_order=desc'"
+   },
+   {
+    "title": "其他",
+    "url": "= api + '/books?page=' + str(page) + '&page_size=20&category_id=14&sort_by=' + sort_api + '&sort_order=desc'"
+   }
+  ],
+  "dynamicMenus": {
+   "script": "tagMenus"
+  },
+  "list": "= bookItems(data)",
+  "fields": {
+   "name": "$.name",
+   "author": "$.author",
+   "kind": "$.kind",
+   "coverUrl": "= $.coverUrl ? absUrl($.coverUrl, api) : ''",
+   "intro": "$.intro",
+   "wordCount": "= wc($.wordCount)",
+   "status": "= st($.isFinished)",
+   "updateTime": "= $.updatedAt ? formatDate($.updatedAt) : ''",
+   "bookUrl": "{{api}}/books/{{$.id}}"
+  }
+ },
+ "detail": {
+  "fail": "= data && data.error ? data.error : ''",
+  "let": {
+   "d": "= data.data"
+  },
+  "fetch": {
+   "chs": {
+    "url": "= api + '/books/' + str(d.id) + '/chapters'"
+   }
+  },
+  "fields": {
+   "name": "= d.title",
+   "author": "= d.author.pen_name",
+   "kind": "= d.category.name",
+   "intro": "= d.synopsis",
+   "coverUrl": "= d.cover_url ? absUrl(str(d.cover_url), api) : ''",
+   "wordCount": "= wc(d.word_count)",
+   "status": "= st(d.is_finished)",
+   "updateTime": "= d.updated_at ? formatDate(d.updated_at) : ''",
+   "lastChapter": "= chs && chs.data && chs.data.length ? last(chs.data).display_title : ''",
+   "tocUrl": "= api + '/books/' + str(d.id) + '/chapters'"
+  }
+ },
+ "toc": {
+  "fail": "= data && data.error ? data.error : ''",
+  "list": "$.data[*]",
+  "fields": {
+   "title": "$.display_title",
+   "url": "= $.chapter_no != null ? api + '/chapters/' + str($.chapter_no) : ''"
+  }
+ },
+ "content": {
+  "rate": "6000",
+  "fail": "= data && data.error ? data.error : (!(data && data.data && data.data.content) ? '本章内容为空：未登录每本仅前 10 章可读（登录后可读全部），或章节不存在' : '')",
+  "let": {
+   "d": "= data.data"
+  },
+  "text": "= d.content",
+  "replace": [
+   {
+    "pattern": "[\\u200b-\\u200d\\u2060-\\u2064\\ufeff]",
+    "with": "",
+    "flags": "g"
+   },
+   {
+    "pattern": "（字数：约\\s*\\d+\\s*字）",
+    "with": "",
+    "flags": "g"
+   },
+   {
+    "pattern": "\\r",
+    "with": "",
+    "flags": "g"
+   },
+   {
+    "pattern": "\\n{2,}",
+    "with": "\n",
+    "flags": "g"
+   }
+  ]
+ },
+ "enabledExplore": true
+}

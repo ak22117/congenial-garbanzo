@@ -97,5 +97,7 @@
   "nextUrl": "= sdPages(body, baseUrl)",
   "batch": 3,
   "fail": "= sdText(body) == '' ? '这一章在站点上是空的，请从目录换一章' : ''"
- }
+ },
+ "enabled": true,
+ "enabledExplore": true
 }

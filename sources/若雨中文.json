@@ -90,5 +90,7 @@
    }
   ]
  },
- "lib": "\n// 若雨中文：目录地址兜底\n// 详情页给不出 Index.shtml 链接时，由书籍地址反推 /Html/Book/{id前n-3位}/{id}/Index.shtml\nfn yxTocUrl(toc, book, root) {\n  let t = str(toc)\n  if (t != '') { return t }\n  let b = str(book)\n  let a = match(b, '/Book/(\\d+?)(\\d{3})/', 1)\n  let c = match(b, '/Book/(\\d+?)(\\d{3})/', 2)\n  if (a == null || c == null) { return b }\n  return str(root) + '/Html/Book/' + str(a) + '/' + str(a) + str(c) + '/Index.shtml'\n}\n\n// 若雨中文：简介清理\n// 站点把换行输出成了字面量 \\n（反斜杠+n），这里转成真换行；句末仍按原规则插 <br>\nfn yxIntro(s) {\n  let t = replace(str(s), '\\\\\\\\n', '\\n', 'g')\n  t = trim(t)\n  t = replace(t, '(^|[。！？]+[\"」）】]?)', m => m[1] + '<br>', 'g')\n  return t\n}\n"
+ "lib": "\n// 若雨中文：目录地址兜底\n// 详情页给不出 Index.shtml 链接时，由书籍地址反推 /Html/Book/{id前n-3位}/{id}/Index.shtml\nfn yxTocUrl(toc, book, root) {\n  let t = str(toc)\n  if (t != '') { return t }\n  let b = str(book)\n  let a = match(b, '/Book/(\\d+?)(\\d{3})/', 1)\n  let c = match(b, '/Book/(\\d+?)(\\d{3})/', 2)\n  if (str(a) == '' || str(c) == '') { return b }\n  return str(root) + '/Html/Book/' + str(a) + '/' + str(a) + str(c) + '/Index.shtml'\n}\n\n// 若雨中文：简介清理\n// 站点把换行输出成了字面量 \\n（反斜杠+n），这里转成真换行；句末仍按原规则插 <br>\nfn yxIntro(s) {\n  let t = replace(str(s), '\\\\\\\\n', '\\n', 'g')\n  t = trim(t)\n  t = replace(t, '(^|[。！？]+[\"」）】]?)', m => m[1] + '<br>', 'g')\n  return t\n}\n",
+ "enabled": true,
+ "enabledExplore": true
 }

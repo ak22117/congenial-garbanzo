@@ -1,0 +1,170 @@
+{
+ "sourceFormat": "native",
+ "version": 1,
+ "name": "搬山人",
+ "url": "https://www.banshanren.com",
+ "group": "渡",
+ "type": "text",
+ "enabled": true,
+ "enabledExplore": true,
+ "headers": {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+ },
+ "comment": "原生（2026-10-16 实测）www.banshanren.com。排行榜=官方接口 /api/rank?range=N（免登录、只需 UA；1周/2月/3年/4新作/5收藏）。发现页形状自适应：榜单菜单是 JSON、分类是 HTML，共用同一套 list/fields（字段用 typeOf(item) 分支）；接口 tagNames 是数组，须走 tyJoin。搜索用 HTML /search/index?keyword=。目录在详情页内 .chapter_list li a；正文 .chapter_content_box。⚠️ 封面 AES 加密（decrypt.worker.js，原生不执行 JS），未设 coverUrl。",
+ "explore": {
+  "menus": [
+   {
+    "title": "书库"
+   },
+   {
+    "title": "全部小说",
+    "url": "{{source.url}}/all/0-0-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "男频",
+    "url": "{{source.url}}/all/1-0-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "女频",
+    "url": "{{source.url}}/all/2-0-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "排行榜（官方接口）"
+   },
+   {
+    "title": "新作榜",
+    "url": "{{source.url}}/api/rank?range=4"
+   },
+   {
+    "title": "周榜单",
+    "url": "{{source.url}}/api/rank?range=1"
+   },
+   {
+    "title": "月榜单",
+    "url": "{{source.url}}/api/rank?range=2"
+   },
+   {
+    "title": "年榜单",
+    "url": "{{source.url}}/api/rank?range=3"
+   },
+   {
+    "title": "收藏榜",
+    "url": "{{source.url}}/api/rank?range=5"
+   },
+   {
+    "title": "分类"
+   },
+   {
+    "title": "奇幻玄幻",
+    "url": "{{source.url}}/all/0-4-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "BG言情",
+    "url": "{{source.url}}/all/0-5-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "BL耽美",
+    "url": "{{source.url}}/all/0-1-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "GL百合",
+    "url": "{{source.url}}/all/0-2-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "现代都市",
+    "url": "{{source.url}}/all/0-3-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "穿越重生",
+    "url": "{{source.url}}/all/0-7-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "武侠仙侠",
+    "url": "{{source.url}}/all/0-8-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "悬疑惊悚",
+    "url": "{{source.url}}/all/0-10-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "历史军事",
+    "url": "{{source.url}}/all/0-14-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "科幻",
+    "url": "{{source.url}}/all/0-6-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "校园",
+    "url": "{{source.url}}/all/0-13-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "同人",
+    "url": "{{source.url}}/all/0-15-0-0-0-0-1-{{page}}/"
+   },
+   {
+    "title": "轻小说",
+    "url": "{{source.url}}/all/0-16-0-0-0-0-1-{{page}}/"
+   }
+  ],
+  "list": "= data != null && data.model != null ? data.model : selAll('.novel_li')",
+  "fields": {
+   "name": "= typeOf(item) == 'map' ? str(item.title) : sel('.title_box a.title@text')",
+   "bookUrl": "= typeOf(item) == 'map' ? source.url + '/novel/' + str(item.slug) : sel('.title_box a.title@href')",
+   "author": "= typeOf(item) == 'map' ? tyJoin(item.authors) : sel('.title_box .info_box:eq(0)@text')",
+   "coverUrl": "= typeOf(item) == 'map' ? str(item.coverUrl) : sel('img@data-src')",
+   "intro": "= typeOf(item) == 'map' ? tyJoin(item.brief) : ''",
+   "kind": "= typeOf(item) == 'map' ? tyJoin(item.tagNames) : ''",
+   "wordCount": "= typeOf(item) == 'map' ? str(item.wordCountFormat) : tyPick(sel('.title_box .info_box:eq(1)@text'), '([0-9.]+万?字)')",
+   "status": "= typeOf(item) == 'map' ? (item.finished == 1 ? '完结' : '连载') : trim(tyPick(sel('.title_box .info_box:eq(1)@text'), '^([^·]+)'))",
+   "lastChapter": "= typeOf(item) == 'map' ? tyJoin(item.latestUpdate) : ''",
+   "updateTime": "= typeOf(item) == 'map' ? str(item.updateTimeDesc) : ''"
+  }
+ },
+ "search": {
+  "url": "{{source.url}}/search/index?keyword={{urlencode(key)}}",
+  "script": "bsrSearch"
+ },
+ "detail": {
+  "fields": {
+   "name": ".novel_title_box h1@text",
+   "author": ".novel_title_box .info_box span.hl@text",
+   "kind": ".category_list li a@text",
+   "intro": ".novel_intro_box p@text",
+   "wordCount": "= tyPick(sel('.novel_summary_box@text'), '([0-9.]+万?字)')",
+   "status": "= tyPick(sel('.novel_summary_box@text'), '(完结|连载)')",
+   "tocUrl": "{{book.bookUrl}}",
+   "lastChapter": "= tyPick(sel('meta[name=description]@content'), '最新章节[:：]\\s*([^。]+)')"
+  }
+ },
+ "toc": {
+  "list": ".chapter_list li a",
+  "fields": {
+   "title": "text",
+   "url": "href"
+  }
+ },
+ "content": {
+  "text": ".chapter_content_box@html",
+  "replace": [
+   {
+    "pattern": "<span class=\"z count_\\d+\"[^>]*>\\d*</span>",
+    "with": "",
+    "flags": "g"
+   },
+   {
+    "pattern": "<h2[^>]*>[\\s\\S]*?</h2>",
+    "with": "",
+    "flags": "g"
+   }
+  ]
+ },
+ "lib": "fn tyPick(s, re) {\n  let m = match(str(s), re, 1)\n  return m == '' ? '' : m\n}\n\n// 接口里有的字段是数组（如 tagNames: [\"丝袜恋足\",\"NTR\",...]）。\n// 直接 str() 会把整个数组渲染成 [\"…\"]，这里统一按分隔符拼成文本。\nfn tyJoin(v) {\n  if (v == null) { return '' }\n  if (typeOf(v) == 'list') { return join(v, ',') }\n  return str(v)\n}\n",
+ "coverDecode": {
+  "algorithm": "AES/CBC/PKCS7Padding",
+  "key": "V4@.Tx+uXZn)AiH>",
+  "keyEncoding": "utf8",
+  "ivPrefixBytes": 16
+ },
+ "js": "function bsrSearch(ctx) {\n  var key = String((ctx && ctx.key) || '').trim();\n  if (!key) { return []; }\n  var base = 'https://www.banshanren.com';\n  var out = [];\n  var r = http.get(base + '/search/index?keyword=' + encodeURIComponent(key), { timeout: 15000 });\n  if (!r || !r.ok) { return out; }\n  var cards = native.selAll('@css:.novel_li@html', r.body);\n  for (var i = 0; i < cards.length; i++) {\n    var c = cards[i];\n    var nm = native.sel('@css:.title_box a.title@text', c);\n    var hr = native.sel('@css:.title_box a.title@href', c);\n    if (!nm || !hr) { continue; }\n    if (/\\{\\{|\\}\\}/.test(String(nm))) { continue; }\n    var bookUrl = String(hr).indexOf('http') === 0 ? String(hr) : base + String(hr);\n    var infos = native.selAll('@css:.title_box .info_box@text', c);\n    function plain(v) { return String(v || '').replace(/<[^>]*>/g, '').replace(/\\s+/g, ' ').trim(); }\n    var t0 = plain(infos[0]);\n    var t1 = plain(infos[1]);\n    var author = '';\n    var meta = t1;\n    if (/推荐度/.test(t0)) {\n      // 有搜索结果时 info_box[0] 是「推荐度 76%」，作者在 info_box[1] 的「作者 · 状态 · 章数 · 字数」\n      var segs = t1.split('·');\n      author = String(segs[0] || '').trim();\n    } else {\n      author = t0;\n    }\n    var status = '';\n    var ms = meta.match(/(连载中|连载|完结)/);\n    if (ms) { status = ms[1]; }\n    var tags = native.selAll('@css:.category_list li a@text', c) || [];\n    var tagStr = '';\n    for (var tg = 0; tg < tags.length && tg < 3; tg++) {\n      var tv = plain(tags[tg]);\n      if (tv) { tagStr = tagStr ? (tagStr + ',' + tv) : tv; }\n    }\n    var introText = plain(native.sel('@css:.novel_intro_box p@text', c) || '').slice(0, 200);\n    var wc = '';\n    var mw = meta.match(/([0-9.]+万?字)/);\n    if (mw) { wc = mw[1]; }\n    var lc = '';\n    try {\n      var dr = http.get(bookUrl, { timeout: 12000 });\n      if (dr && dr.ok) {\n        var md = String(dr.body).match(/<meta name=\"description\" content=\"([^\"]*)\"/);\n        if (md) {\n          var mt = md[1].match(/最新章节[:：]\\s*([^。]+)/);\n          if (mt) { lc = mt[1].trim(); }\n        }\n      }\n    } catch (e2) {}\n    out.push({\n      name: String(nm).trim(),\n      author: author,\n      bookUrl: bookUrl,\n      coverUrl: String(native.sel('@css:img@data-src', c) || native.sel('@css:img@src', c) || ''),\n      kind: tagStr,\n      intro: introText,\n      status: status,\n      wordCount: wc,\n      lastChapter: lc\n    });\n  }\n  return out;\n}"
+}
